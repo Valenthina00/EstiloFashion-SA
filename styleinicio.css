@@ -1,30 +1,135 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap');
+/* O @import precisa ser a PRIMEIRA linha do arquivo */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap');
 
 :root {
   --bege: #e8dfd0;
   --escuro: #2e312d;
   --texto-suave: #5f5b55;
+  --linha: #e5e1da;
+  --marrom: #8a6f5a;
 }
 
-* { box-sizing: border-box; margin: 0; }
+* { box-sizing: border-box; }
 
 body {
-  font-family: 'Montserrat', sans-serif;
-  background: #fff;
-  padding: 6px;
+  margin: 0;
+  background: #fbf9f5;
+  color: #2b2d2a;
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.6;
 }
 
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+
+/* faixa central com a mesma largura do hero */
+.container {
+  width: 90%;
+  max-width: 1344px;
+  margin: 0 auto;
+}
+
+/* ================= HEADER ================= */
+.header {
+  display: grid;
+  /* margem | logo | menu | ícones | margem */
+  grid-template-columns: minmax(24px, 1fr) minmax(0, 520px) auto minmax(0, 520px) minmax(24px, 1fr);
+  border-bottom: 1px solid var(--linha);
+}
+
+.aviso {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  padding: 9px 10px;
+  background: #2b2d2a;
+  color: #fff;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  padding: 16px 0;
+}
+
+.titulo h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.titulo h4 {
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8f8d87;
+}
+
+.menu {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu ul { display: flex; gap: 32px; }
+
+.menu a {
+  font-size: 0.85rem;
+  color: #3a3d39;
+  transition: opacity 0.2s;
+}
+.menu a:hover { opacity: 0.6; }
+
+.icones {
+  grid-column: 4;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  gap: 28px;
+}
+
+.icones a { display: flex; }
+
+.icones svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #2b2d2a;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ================= HERO ================= */
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.17fr 1fr;
   gap: 20px;
-  min-height: 630px;
+  min-height: 680px;
+  width: 90%;
+  max-width: 1344px;
+  margin: 32px auto 0;
 }
 
-/* ---------- Lado esquerdo ---------- */
 .hero-texto {
   background: var(--bege);
-  border-radius: 0 40px 40px 0;
+  border-radius: 40px;
   padding: 0 64px;
   display: flex;
   flex-direction: column;
@@ -33,6 +138,7 @@ body {
 
 .hero-eyebrow {
   font-size: 12px;
+  font-weight: 500;
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--texto-suave);
@@ -57,7 +163,7 @@ body {
   margin-bottom: 36px;
 }
 
-.hero-botoes { display: flex; gap: 12px; }
+.hero-botoes { display: flex; gap: 12px; flex-wrap: wrap; }
 
 .btn {
   display: inline-flex;
@@ -67,7 +173,6 @@ body {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
   transition: transform .2s, background .2s;
 }
 .btn:hover { transform: translateY(-2px); }
@@ -75,10 +180,9 @@ body {
 .btn-escuro { background: var(--escuro); color: #fff; }
 .btn-claro  { background: #f5f1ea; color: var(--escuro); border: 1px solid #d9d0c1; }
 
-/* ---------- Lado direito ---------- */
 .hero-imagem {
   position: relative;
-  border-radius: 32px;
+  border-radius: 40px;
   overflow: hidden;
 }
 
@@ -86,7 +190,6 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .hero-destaque {
@@ -126,12 +229,242 @@ body {
   color: #fff;
   display: grid;
   place-items: center;
-  text-decoration: none;
 }
 
-/* ---------- Mobile ---------- */
+/* ================= BLOCOS REUTILIZÁVEIS ================= */
+.secao { padding: 96px 0; }
+
+.secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--marrom);
+}
+
+.titulo-secao {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+  color: #2b2d2a;
+}
+
+/* link sublinhado com seta: "Ver tudo →" */
+.ver-tudo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #2b2d2a;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2b2d2a;
+  white-space: nowrap;
+}
+
+.seta { transition: transform 0.2s; }
+.ver-tudo:hover .seta { transform: translateX(4px); }
+
+/* ================= CATEGORIAS ================= */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.categoria {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.categoria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.categoria:hover img { transform: scale(1.05); }
+
+/* degradê escuro embaixo */
+.categoria::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 40%);
+  pointer-events: none;
+}
+
+.categoria-texto {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.categoria-texto h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.categoria-texto span {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+/* ================= PRODUTOS ================= */
+.produtos {
+  background: #f0ebe5;
+  padding: 80px 0 96px;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.produto { position: relative; }
+
+.produto img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.informacoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.informacoes h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.informacoes p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #6b625c;
+}
+
+.btn-carrinho {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--escuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-carrinho svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-carrinho:hover {
+  background: var(--escuro);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* ================= SOBRE NÓS ================= */
+.sobre {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 88px;
+  align-items: center;
+}
+
+.sobre-imagem {
+  aspect-ratio: 4 / 5;
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.sobre-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sobre-texto .titulo-secao {
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 0.95;
+}
+
+.sobre-texto p {
+  max-width: 540px;
+  margin: 28px 0 28px;
+  font-size: 16px;
+  line-height: 2;
+  color: var(--texto-suave);
+}
+
+.sobre-texto .ver-tudo { margin-bottom: 0; }
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 900px) {
+  .categorias,
+  .grade-produtos { grid-template-columns: repeat(2, 1fr); }
+
+  .sobre { grid-template-columns: 1fr; gap: 40px; }
+}
+
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-texto { padding: 48px 24px; border-radius: 0 0 32px 32px; }
+  .hero-texto { padding: 48px 24px; border-radius: 32px; }
   .hero-imagem { min-height: 420px; }
 }

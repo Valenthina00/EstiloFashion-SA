@@ -1,21 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estilo Fashion</title>
-    <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="styleinicio.css">
 </head>
 <body>
-    
-<header>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 · 5% off no Pix</p>
 
     <div class="titulo">
         <h1>Estilo Fashion</h1>
-        <h4>vista a sua essência</h4>
+        <h4>vista sua essência</h4>
     </div>
 
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <a href="indexprodutos.html">Produto</a>
+                <li><a href="#sobre-nos">Sobre nós</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
 
     <nav class="icones">
         <a href="#" aria-label="Minha conta">
@@ -25,31 +36,178 @@
             <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         </a>
     </nav>
+</header>
 
-    <section class="hero">
-        <div class="hero-texto">
-          <span class="hero-eyebrow">Coleção Essência · 2026</span>
-          <h1>Leveza que<br>veste você.</h1>
-          <p>Uma coleção feita de texturas naturais, tons acolhedores e peças que acompanham todos os seus momentos.</p>
-      
-          <div class="hero-botoes">
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+    <div class="hero-texto">
+        <span class="hero-eyebrow">Coleção Essência · 2026</span>
+        <h1>Leveza que<br>veste você.</h1>
+        <p>Uma coleção feita de texturas naturais, tons acolhedores e peças que acompanham todos os seus momentos.</p>
+
+        <div class="hero-botoes">
             <a href="#colecao" class="btn btn-escuro">Conhecer coleção <span>→</span></a>
             <a href="#historia" class="btn btn-claro">Nossa história</a>
-          </div>
         </div>
-      
-        <div class="hero-imagem">
-          <img src="img/hero.jpg" alt="Modelo vestindo a Blusa Serena">
-      
-          <div class="hero-destaque">
+    </div>
+
+    <div class="hero-imagem">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbBSftOBhEZ1mVMotEzORQNUGZnwLmCHt7Vi79XApExTjLKdtth1D16dw&s=10" alt="Modelo vestindo a Blusa Serena">
+
+        <div class="hero-destaque">
             <div>
-              <small>DESTAQUE</small>
-              <strong>Blusa Serena</strong>
+                <small>DESTAQUE</small>
+                <strong>Blusa Serena</strong>
             </div>
-            <a href="#produto" class="btn-redondo" aria-label="Ver produto">→</a>
-          </div>
+            <a href="#produtos" class="btn-redondo" aria-label="Ver produto">→</a>
         </div>
-      </section>
-</header>
+    </div>
+</section>
+
+<!-- ================= CATEGORIAS ================= -->
+<section class="secao container" id="categorias">
+    <div class="secao-topo">
+        <div>
+            <span class="eyebrow">Descubra seu estilo</span>
+            <h2 class="titulo-secao">Escolha por categoria</h2>
+        </div>
+        <a href="produtos.html" class="ver-tudo">
+            <span>Ver tudo</span>
+            <span class="seta">→</span>
+        </a>
+    </div>
+
+    <div class="categorias">
+        <a href="#" class="categoria">
+            <img src="https://sartoratto.com/cdn/shop/files/17851533646ed4fe92d8069a92b58cf98cffd596a0_thumbnail_900x_8e08d1f2-4c1c-407c-aa49-81ef6002e025.webp?v=1787023791&width=720" alt="Vestidos">
+            <div class="categoria-texto">
+                <h3>Vestidos</h3>
+                <span>01</span>
+            </div>
+        </a>
+
+        <a href="#" class="categoria">
+            <img src="https://sartoratto.com/cdn/shop/files/camiseta-feminina-basica-decote-v-e-manga-curta-021.jpg?v=1793950347&width=720" alt="Blusas">
+            <div class="categoria-texto">
+                <h3>Blusas</h3>
+                <span>02</span>
+            </div>
+        </a>
+
+        <a href="#" class="categoria">
+            <img src="https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,pr-true,q-80/a165-ofy3tq/pv/62/77/af/686abc6e722551cf048271733d/calca-pantalona-louise-marrom-large-1.jpg" alt="Calças">
+            <div class="categoria-texto">
+                <h3>Calças</h3>
+                <span>03</span>
+            </div>
+        </a>
+
+        <a href="#" class="categoria">
+            <img src="https://cherrymodas.com/cdn/shop/files/176278422738b20e63ff1bd34857f43419a96f656b_thumbnail.webp?v=1792699764&width=832" alt="Conjuntos">
+            <div class="categoria-texto">
+                <h3>Conjuntos</h3>
+                <span>04</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- ================= PRODUTOS ================= -->
+<section class="produtos" id="produtos">
+    <div class="container">
+        <div class="secao-topo">
+            <div>
+                <span class="eyebrow">Novidades</span>
+                <h2 class="titulo-secao">Peças que você vai amar</h2>
+            </div>
+            <a href="colecao.html" class="ver-tudo">
+                <span>Ver coleção</span>
+                <span class="seta">→</span>
+            </a>
+        </div>
+
+        <div class="grade-produtos">
+
+            <div class="produto">
+                <span class="etiqueta">NOVA COLEÇÃO</span>
+                <img src="https://i.pinimg.com/736x/db/7e/d9/db7ed96b0ea2dc6a6b6802884c035574.jpg" alt="Conjunto Horizonte">
+                <div class="informacoes">
+                    <div>
+                        <h3>Conjunto Horizonte</h3>
+                        <p>R$ 329,90</p>
+                    </div>
+                    <button class="btn-carrinho" aria-label="Adicionar ao carrinho">
+                        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="produto">
+                <span class="etiqueta">NOVA COLEÇÃO</span>
+                <img src="https://cdn-cbppb.nitrocdn.com/STlCDcMOOUVkpuuirgCkdbRFfWwAVaXZ/assets/images/optimized/rev-a214e9f/blog.secretocloset.com.br/wp-content/uploads/2022/02/modelo-blusa-ultimas-tendencias-930x620.jpg" alt="Blusa Serena">
+                <div class="informacoes">
+                    <div>
+                        <h3>Blusa Serena</h3>
+                        <p>R$ 129,90</p>
+                    </div>
+                    <button class="btn-carrinho" aria-label="Adicionar ao carrinho">
+                        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="produto">
+                <span class="etiqueta">NOVA COLEÇÃO</span>
+                <img src="https://static.stealthelook.com.br/wp-content/uploads/2025/03/modelos-de-calca-jeans-tendencia-pantalona-20250311134100.jpg" alt="Calça Alba">
+                <div class="informacoes">
+                    <div>
+                        <h3>Calça Alba</h3>
+                        <p>R$ 199,90</p>
+                    </div>
+                    <button class="btn-carrinho" aria-label="Adicionar ao carrinho">
+                        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="produto">
+                <span class="etiqueta">NOVA COLEÇÃO</span>
+                <img src="https://principessa.cdn.magazord.com.br/img/2023/07/blog/67585/camisas-brancas-tradicionais-e-eternas.jpg?ims=459x611" alt="Camisa Brisa">
+                <div class="informacoes">
+                    <div>
+                        <h3>Camisa Brisa</h3>
+                        <p>R$ 159,90</p>
+                    </div>
+                    <button class="btn-carrinho" aria-label="Adicionar ao carrinho">
+                        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOBRE NÓS ================= -->
+<section class="secao container" id="sobre-nos">
+    <div class="sobre">
+        <div class="sobre-imagem">
+            <!-- TROQUE pelo caminho/link da foto da seção -->
+            <img src="https://static.stealthelook.com.br/wp-content/uploads/2019/05/reproducao-20190516100855.jpg" alt="Modelo vestindo casaco caramelo e vestido de tricô">
+        </div>
+
+        <div class="sobre-texto">
+            <span class="eyebrow">Feito para durar</span>
+            <h2 class="titulo-secao">Menos tendências.<br>Mais identidade.</h2>
+            <p>Acreditamos em um guarda-roupa consciente, versátil e cheio de personalidade. Cada peça é escolhida pelo toque, caimento e potencial de estar com você por muito tempo.</p>
+            <a href="sobre.html" class="ver-tudo">
+                <span>Conheça a Estilo Fashion</span>
+                <span class="seta">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<script src="js/main.js"></script>
 </body>
 </html>
