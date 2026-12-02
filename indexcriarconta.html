@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Estilo Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylelogin.css">
+</head>
+<body>
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 · 5% off no Pix</p>
+
+    <div class="topo-acoes">
+        <div class="titulo">
+            <h1>Estilo Fashion</h1>
+            <h4>vista sua essência</h4>
+        </div>
+
+        <nav class="icones" aria-label="Atalhos da conta">
+            <a href="indexlogin.html" aria-label="Minha conta">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            </a>
+            <a href="#" aria-label="Sacola">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </a>
+        </nav>
+    </div>
+
+    <fieldset class="menu">
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="indexsobrenos.html">Sobre nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+</header>
+
+<main>
+    <section class="login" aria-labelledby="titulo-login">
+
+        <!-- cartão verde à esquerda -->
+        <aside class="login-boasvindas verde">
+            <span class="login-etiqueta">Faça parte</span>
+            <h2>Uma experiência feita para você.</h2>
+            <p>Crie sua conta para finalizar compras e acompanhar cada etapa do seu pedido.</p>
+        </aside>
+
+        <!-- formulário à direita -->
+        <div class="login-area">
+            <span class="login-etiqueta">Nova por aqui?</span>
+            <h2 id="titulo-login">Criar conta</h2>
+            <p class="login-sub">Leva menos de um minuto.</p>
+
+            <form class="login-form" novalidate>
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name">
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" inputmode="numeric"
+                           autocomplete="tel" placeholder="(00) 00000-0000" maxlength="15">
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email">
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" autocomplete="new-password">
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar">Confirmar senha</label>
+                    <input type="password" id="confirmar" name="confirmar" autocomplete="new-password">
+                </div>
+
+                <!-- mensagem de erro ou sucesso (fica escondida até aparecer) -->
+                <div class="login-erro" id="login-erro" role="alert" hidden></div>
+
+                <button type="submit" class="btn-entrar">Criar minha conta</button>
+            </form>
+
+            <p class="login-criar">Já tem uma conta? <a href="indexlogin.html">Entrar</a></p>
+        </div>
+
+    </section>
+</main>
+
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="indexprodutos.html">Todos os produtos</a>
+        <a href="indexsobrenos.html">Sobre nós</a>
+        <a href="indexcontato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafeminina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script>
+  const form = document.querySelector('.login-form');
+  const campoNome = document.getElementById('nome');
+  const campoTelefone = document.getElementById('telefone');
+  const campoEmail = document.getElementById('email');
+  const campoSenha = document.getElementById('senha');
+  const campoConfirmar = document.getElementById('confirmar');
+  const caixa = document.getElementById('login-erro');
+  const botao = form.querySelector('.btn-entrar');
+
+  const todosCampos = [campoNome, campoTelefone, campoEmail, campoSenha, campoConfirmar];
+  const emailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+
+  /* ---------- contas guardadas neste navegador ---------- */
+  function lerContas() {
+    let lista = [];
+    try {
+      const salvo = JSON.parse(localStorage.getItem('contasEstilo'));
+      if (Array.isArray(salvo)) lista = salvo;
+    } catch (erro) {}
+
+    // aproveita a conta guardada pela versão anterior
+    try {
+      const antiga = JSON.parse(localStorage.getItem('contaEstilo'));
+      if (antiga && antiga.email && !lista.some((c) => c.email === antiga.email)) {
+        lista.push(antiga);
+      }
+    } catch (erro) {}
+
+    return lista;
+  }
+
+  function salvarContas(lista) {
+    try {
+      localStorage.setItem('contasEstilo', JSON.stringify(lista));
+      // confere se realmente gravou
+      const conferido = JSON.parse(localStorage.getItem('contasEstilo'));
+      return Array.isArray(conferido) && conferido.length === lista.length;
+    } catch (erro) {
+      return false;
+    }
+  }
+
+  /* ---------- mensagens ---------- */
+  function mostrarErro(mensagem, campo) {
+    caixa.classList.remove('sucesso');
+    caixa.textContent = mensagem;
+    caixa.hidden = false;
+
+    todosCampos.forEach((c) => {
+      c.setAttribute('aria-invalid', c === campo ? 'true' : 'false');
+    });
+
+    campo.focus();
+  }
+
+  function limparMensagem() {
+    caixa.hidden = true;
+    caixa.textContent = '';
+    caixa.classList.remove('sucesso');
+    todosCampos.forEach((c) => c.removeAttribute('aria-invalid'));
+  }
+
+  // a mensagem some assim que a pessoa volta a digitar
+  todosCampos.forEach((c) => c.addEventListener('input', limparMensagem));
+
+  // máscara do telefone: (00) 00000-0000
+  campoTelefone.addEventListener('input', function () {
+    let n = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
+
+    if (n.length > 10)     n = n.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+    else if (n.length > 6) n = n.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+    else if (n.length > 2) n = n.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+    else if (n.length > 0) n = '(' + n;
+
+    campoTelefone.value = n;
+  });
+
+  /* ---------- enviar o formulário ---------- */
+  form.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+
+    const nome = campoNome.value.trim();
+    const telefone = campoTelefone.value;
+    const digitos = telefone.replace(/\D/g, '');
+    const email = campoEmail.value.trim().toLowerCase();
+    const senha = campoSenha.value;
+    const confirmar = campoConfirmar.value;
+
+    if (nome.split(/\s+/).filter(Boolean).length < 2) {
+      mostrarErro('Informe seu nome completo.', campoNome);
+      return;
+    }
+
+    if (digitos.length < 10) {
+      mostrarErro('Telefone inválido. Use DDD e número.', campoTelefone);
+      return;
+    }
+
+    if (!email) {
+      mostrarErro('Informe seu e-mail.', campoEmail);
+      return;
+    }
+
+    if (!emailValido(email)) {
+      mostrarErro('E-mail inválido. Confira se digitou corretamente.', campoEmail);
+      return;
+    }
+
+    if (senha.length < 6) {
+      mostrarErro('A senha precisa ter pelo menos 6 caracteres.', campoSenha);
+      return;
+    }
+
+    if (senha !== confirmar) {
+      mostrarErro('As senhas não coincidem.', campoConfirmar);
+      return;
+    }
+
+    const contas = lerContas();
+
+    if (contas.some((c) => c.email === email)) {
+      mostrarErro('Este e-mail já tem uma conta. Use "Entrar" abaixo.', campoEmail);
+      return;
+    }
+
+    // Guarda a conta neste navegador só para testar o login.
+    // Troque por um envio ao seu servidor quando tiver um.
+    contas.push({ nome: nome, telefone: telefone, email: email, senha: senha });
+
+    if (!salvarContas(contas)) {
+      mostrarErro('Seu navegador bloqueou o armazenamento. Abra o site pelo Live Server e tente de novo.', campoNome);
+      return;
+    }
+
+    limparMensagem();
+    caixa.classList.add('sucesso');
+    caixa.textContent = 'Conta criada! Levando você para o login...';
+    caixa.hidden = false;
+    botao.disabled = true;
+
+    setTimeout(function () {
+      window.location.href = 'indexlogin.html';
+    }, 1500);
+  });
+</script>
+</body>
+</html>

@@ -16,6 +16,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 img { display: block; max-width: 100%; }
 button { font-family: inherit; cursor: pointer; }
 
+[hidden] { display: none !important; }
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -249,6 +251,7 @@ main { padding: 0 40px 40px; }
   font-family: inherit;
   font-size: 0.95rem;
   color: #2b2d2a;
+  transition: border-color 0.2s;
 }
 
 .campo input { height: 52px; }
@@ -258,6 +261,26 @@ main { padding: 0 40px 40px; }
   padding: 16px 20px;
   border-radius: 24px;
   resize: vertical;
+}
+
+/* campo com problema */
+.campo input[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] { border-color: #c98378; }
+
+/* mensagem de erro (rosada) e de sucesso (verde) */
+.contato-msg {
+  margin: 0 0 16px;
+  padding: 12px 20px;
+  background: #f5ddd8;
+  border-radius: 24px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6b2f27;
+}
+
+.contato-msg.sucesso {
+  background: #dfe6d9;
+  color: #2f4a2c;
 }
 
 .btn-enviar {
@@ -275,6 +298,12 @@ main { padding: 0 40px 40px; }
 .btn-enviar:hover {
   background: #000;
   transform: translateY(-2px);
+}
+
+.btn-enviar:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
 }
 
 /* ===== VANTAGENS ===== */
@@ -308,6 +337,7 @@ main { padding: 0 40px 40px; }
   line-height: 1.8;
   color: #5c5e59;
 }
+
 /* ===== RODAPÉ ===== */
 .footer {
   display: grid;
@@ -383,8 +413,11 @@ main { padding: 0 40px 40px; }
   .contato-form { padding: 28px 20px; }
 
   .campos-linha { grid-template-columns: 1fr; gap: 0; }
+
+  .footer { grid-template-columns: 1fr; padding: 48px 20px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
