@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja Estilo Fashion</title>
+    <title>Produtos | Estilo Fashion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styleprodutos.css">
 </head>
-<body>
+<body data-pagina="produtos">
 
 <header class="header">
     <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
@@ -26,14 +26,14 @@
     </div>
 
     <nav class="icones">
-    <a href="indexlogin.html" aria-label="Minha conta">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-    </a>
-    <a href="carrinho.html" aria-label="Sacola">
-        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="contador" id="contador" hidden>0</span>
-    </a>
-</nav>
+        <a href="indexlogin.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
 
     <div id="inicio">
         <h5>NOSSA CURADORIA</h5>
@@ -55,43 +55,41 @@
 
     <main>
 
-
         <div class="barra">
 
-    <div class="filtros">
-        <button id="placar-todos">Todos</button>
-        <button id="placar-vestidos">Vestidos</button>
-        <button id="placar-blusas">Blusas</button>
-        <button id="placar-calças">Calças</button>
-        <button id="placar-camisas">Camisas</button>
-        <button id="placar-conjuntos">Conjuntos</button>
-        <button id="placar-acessorios">Acessórios</button>
-    </div>
+            <div class="filtros">
+                <button id="placar-todos" data-categoria="todos" class="ativo">Todos</button>
+                <button id="placar-vestidos" data-categoria="vestidos">Vestidos</button>
+                <button id="placar-blusas" data-categoria="blusas">Blusas</button>
+                <button id="placar-calças" data-categoria="calcas">Calças</button>
+                <button id="placar-camisas" data-categoria="camisas">Camisas</button>
+                <button id="placar-conjuntos" data-categoria="conjuntos">Conjuntos</button>
+                <button id="placar-acessorios" data-categoria="acessorios">Acessórios</button>
+            </div>
 
-    <div class="ferramentas">
-        <input type="search" id="buscar-produto" placeholder="Buscar Produto">
+            <div class="ferramentas">
+                <input type="search" id="buscar-produto" placeholder="Buscar Produto">
 
-        <select name="mais-relevantes" id="mais-relevantes">
-            <option value="mais relevantes">Mais Relevantes</option>
-            <option value="menor preço">Menor Preço</option>
-            <option value="maior preço">Maior Preço</option>
-            <option value="nome A-Z">Nome A-Z</option>
-            <option value="cor">Cor</option>
-            <option value="tamanhos">tamanhos</option>
-            
-        </select>
-    </div>
+                <select name="mais-relevantes" id="mais-relevantes">
+                    <option value="mais relevantes">Mais Relevantes</option>
+                    <option value="menor preço">Menor Preço</option>
+                    <option value="maior preço">Maior Preço</option>
+                    <option value="nome A-Z">Nome A-Z</option>
+                    <option value="cor">Cor</option>
+                    <option value="tamanhos">Tamanhos</option>
+                </select>
+            </div>
 
-</div>
+        </div>
 
         <div>
             <section class="produtos" id="produtos">
 
-                <p class="quantidade">11 produtos encontrados</p>
+                <p class="quantidade">8 produtos encontrados</p>
 
                 <div class="grade-produtos">
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="conjuntos" data-preco="329.90" data-cor="bege" data-tamanhos="P,M,G">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://secretocloset.com.br/cdn/shop/files/41_1f898c8a-1b8b-4370-9b6c-6dac929ad006.png?v=1793145317&width=1200" alt="Conjunto Horizonte">
                         <div class="informacoes">
@@ -105,7 +103,7 @@
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="blusas" data-preco="129.90" data-cor="branco" data-tamanhos="P,M,G,GG">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://s.uniquechic.com.br/product/2026/09/tbl67-e50-10-2000x3000-1809192909.jpg?format=webp" alt="Blusa Serena">
                         <div class="informacoes">
@@ -119,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="calcas" data-preco="199.90" data-cor="azul" data-tamanhos="36,38,40,42">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://static.stealthelook.com.br/wp-content/uploads/2025/03/modelos-de-calca-jeans-tendencia-pantalona-20250311134100.jpg" alt="Calça Alba">
                         <div class="informacoes">
@@ -133,7 +131,7 @@
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="camisas" data-preco="159.90" data-cor="branco" data-tamanhos="P,M,G">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://principessa.cdn.magazord.com.br/img/2023/07/blog/67585/camisas-brancas-tradicionais-e-eternas.jpg?ims=459x611" alt="Camisa Brisa">
                         <div class="informacoes">
@@ -147,7 +145,7 @@
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="vestidos" data-preco="239.90" data-cor="verde" data-tamanhos="P,M,G">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://images.tcdn.com.br/img/img_prod/690699/vestido_eloisa_um_modelo_elegante_midi_confeccionado_com_tecido_de_toque_seda_e_as_mangas_no_musseli_13655_1_c4316576951d33e872fb9879be362c3d.jpg" alt="Vestido Lumiére">
                         <div class="informacoes">
@@ -161,7 +159,7 @@
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="conjuntos" data-preco="349.90" data-cor="preto" data-tamanhos="P,M">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://cherrymodas.com/cdn/shop/files/177510668738e747457f78502bb5cf7f4a569dbd1a_thumbnail.webp?v=1792522425&width=832" alt="Conjunto Essência">
                         <div class="informacoes">
@@ -175,21 +173,21 @@
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="casacos" data-preco="289.90" data-cor="caramelo" data-tamanhos="M,G,GG">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://tatamartello.cdn.magazord.com.br/img/2025/06/blog/25525/mulher-usando-um-casaco-feminino.jpeg" alt="Casaco Aurora">
                         <div class="informacoes">
                             <div>
                                 <h3>Casaco Aurora</h3>
                                 <p>R$ 289,90</p>
-                                   </div>
+                            </div>
                             <button class="btn-carrinho" aria-label="Adicionar ao carrinho">
                                 <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
                             </button>
                         </div>
                     </div>
 
-                    <div class="produto">
+                    <div class="produto" data-categoria="acessorios" data-preco="189.90" data-cor="dourado" data-tamanhos="35,36,37,38,39">
                         <span class="etiqueta">NOVA COLEÇÃO</span>
                         <img src="https://lorenarodovalho.com.br/wp-content/uploads/2025/02/bf2bf493-464e-4f3b-be22-dc5024549787.jpg" alt="Sandália Nuvem">
                         <div class="informacoes">
@@ -233,7 +231,6 @@
 
     <script src="scriptcarrinho.js"></script>
     <script src="carrinho-global.js"></script>
-    </body>
-    </html>
+    <script src="filtros.js"></script>
 </body>
 </html>

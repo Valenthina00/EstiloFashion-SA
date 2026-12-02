@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestidos | Estilo Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="abafiltros.css">
+</head>
+<body data-pagina="vestidos">
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="topo-acoes">
+        <div class="titulo">
+            <h1>Estilo Fashion</h1>
+            <h4>vista a sua essência</h4>
+        </div>
+
+        <nav class="icones">
+
+        </nav>
+    </div>
+
+    <nav class="icones">
+        <a href="indexlogin.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+
+    <div id="inicio">
+        <h5>NOSSA CURADORIA</h5>
+        <h1>Vista sua essência.</h1>
+        <p>Peças versáteis, texturas que acolhem e detalhes pensados para acompanhar o seu ritmo.</p>
+    </div>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="indexsobrenos.html">Sobre Nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+</header>
+
+    <main>
+
+        <div class="barra">
+
+            <div class="filtros">
+                <button id="placar-todos" data-categoria="todos">Todos</button>
+                <button id="placar-vestidos" data-categoria="vestidos" class="ativo">Vestidos</button>
+                <button id="placar-blusas" data-categoria="blusas">Blusas</button>
+                <button id="placar-calças" data-categoria="calcas">Calças</button>
+                <button id="placar-camisas" data-categoria="camisas">Camisas</button>
+                <button id="placar-conjuntos" data-categoria="conjuntos">Conjuntos</button>
+                <button id="placar-acessorios" data-categoria="acessorios">Acessórios</button>
+            </div>
+
+            <div class="ferramentas">
+                <input type="search" id="buscar-produto" placeholder="Buscar Produto">
+
+                <select name="mais-relevantes" id="mais-relevantes">
+                    <option value="mais relevantes">Mais Relevantes</option>
+                    <option value="menor preço">Menor Preço</option>
+                    <option value="maior preço">Maior Preço</option>
+                    <option value="nome A-Z">Nome A-Z</option>
+                    <option value="cor">Cor</option>
+                    <option value="tamanhos">Tamanhos</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div>
+            <section class="produtos" id="produtos">
+
+                <p class="quantidade">1 produto encontrado</p>
+
+                <div class="grade-produtos">
+
+                    <div class="produto" data-categoria="vestidos" data-preco="239.90" data-cor="verde" data-tamanhos="P,M,G">
+                        <span class="etiqueta">NOVA COLEÇÃO</span>
+                        <img src="https://images.tcdn.com.br/img/img_prod/690699/vestido_eloisa_um_modelo_elegante_midi_confeccionado_com_tecido_de_toque_seda_e_as_mangas_no_musseli_13655_1_c4316576951d33e872fb9879be362c3d.jpg" alt="Vestido Lumiére">
+                        <div class="informacoes">
+                            <div>
+                                <h3>Vestido Lumiére</h3>
+                                <p>R$ 239,90</p>
+                            </div>
+                            <button class="btn-carrinho" aria-label="Adicionar ao carrinho">
+                                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="footer" id="contato">
+        <div>
+            <h2>Estilo Fashion</h2>
+            <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+        </div>
+
+        <div>
+            <h3>Navegue</h3>
+            <a href="indexprodutos.html">Todos os produtos</a>
+            <a href="indexsobrenos.html">Sobre nós</a>
+            <a href="indexcontato.html">Contato</a>
+        </div>
+
+        <div>
+            <h3>Atendimento</h3>
+            <p>Segunda a sexta, 9h às 18h</p>
+            <p>lojafemenina@estilofashion.com.br</p>
+        </div>
+
+        <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+    </footer>
+
+    <script src="scriptcarrinho.js"></script>
+    <script src="carrinho-global.js"></script>
+    <script src="filtros.js"></script>
+</body>
+</html>
