@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrinho | Estilo Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylecarrinho.css">
+</head>
+<body>
+
+<!-- Barra de aviso -->
+<div class="aviso-topo">Frete grátis acima de R$ 299 · 5% off no Pix</div>
+
+<!-- Cabeçalho -->
+<header>
+  <div class="cabecalho">
+    <a href="carrinho.html" class="logo" aria-label="Estilo Fashion, página inicial">
+      <strong>Estilo Fashion</strong>
+      <small>Vista sua essência</small>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="indexinicio.html">Início</a></li>
+        <li><a href="indexprodutos.html">Produtos</a></li>
+        <li><a href="indexsobrenos.html">Sobre nós</a></li>
+        <li><a href="indexcontato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="acoes">
+      <a href="conta.html" aria-label="Minha conta">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a href="carrinho.html" aria-label="Sacola">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="contador" id="contador" hidden>0</span>
+    </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Estado: carrinho vazio -->
+  <section class="vazio" id="vazio">
+    <div class="circulo"></div>
+    <h1>Seu carrinho está vazio</h1>
+    <p>Descubra peças especiais e encontre o seu novo look favorito.</p>
+    <a href="indexprodutos.html" class="botao">Ver produtos</a>
+  </section>
+
+  <!-- Estado: carrinho com itens -->
+  <section class="cheio" id="cheio">
+    <h1>Seu carrinho</h1>
+    <div class="layout">
+      <div id="lista"></div>
+
+      <aside class="resumo">
+        <h2>Resumo</h2>
+        <div class="linha"><span>Itens</span><span id="resumo-qtd">0</span></div>
+        <div class="linha"><span>Subtotal</span><span id="resumo-subtotal">R$ 0,00</span></div>
+        <div class="linha"><span>Frete</span><span>Calculado na finalização</span></div>
+        <div class="linha total"><span>Total</span><span id="resumo-total">R$ 0,00</span></div>
+        <button class="botao" id="finalizar">Finalizar compra</button>
+        <button class="limpar" id="limpar">Esvaziar carrinho</button>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé (igual ao da página Sobre nós) -->
+<footer class="footer" id="contato">
+  <div>
+    <h2>Estilo Fashion</h2>
+    <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+  </div>
+
+  <div>
+    <h3>Navegue</h3>
+    <a href="indexprodutos.html">Todos os produtos</a>
+    <a href="indexsobrenos.html">Sobre nós</a>
+    <a href="indexcontato.html">Contato</a>
+  </div>
+
+  <div>
+    <h3>Atendimento</h3>
+    <p>Segunda a sexta, 9h às 18h</p>
+    <p>lojafeminia@estilofashion.com.br</p>
+  </div>
+
+  <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="scriptcarrinho.js"></script>
+<script src="carrinho-global.js"></script>
+</body>
+</html>

@@ -104,7 +104,8 @@ h1, h2, h3, h4, p { margin: 0; }
   gap: 28px;
 }
 
-.icones a { display: flex; }
+/* position: relative faz o número do carrinho ficar em cima do ícone */
+.icones a { display: flex; position: relative; }
 
 .icones svg {
   width: 20px;
@@ -455,8 +456,131 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .sobre-texto .ver-tudo { margin-bottom: 0; }
 
+/* ================= NEWSLETTER ================= */
+.newsletter-secao { padding: 0 0 96px; }
+
+.newsletter {
+  background: #cbd1c4;
+  border-radius: 40px;
+  padding: 88px 24px;
+  text-align: center;
+}
+
+.newsletter .titulo-secao {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.3;
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.newsletter-form input {
+  width: 352px;
+  max-width: 100%;
+  padding: 17px 20px;
+  border: 1px solid #dfe3da;
+  border-radius: 999px;
+  background: #f3f5f1;
+  font-family: inherit;
+  font-size: 14px;
+  color: #2b2d2a;
+}
+
+.newsletter-form input::placeholder { color: #8f948a; }
+
+.newsletter-form input:focus {
+  outline: 2px solid var(--escuro);
+  outline-offset: 2px;
+}
+
+.newsletter-form .btn { border: none; cursor: pointer; }
+
+/* ================= RODAPÉ ================= */
+.rodape {
+  background: #2b2d2a;
+  color: #fff;
+  padding: 72px 0 32px;
+}
+
+.rodape-topo {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rodape-marca h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.rodape-marca p {
+  margin-top: 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.rodape-coluna h4 {
+  margin-bottom: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.rodape-coluna li + li { margin-top: 12px; }
+
+.rodape-coluna a {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: opacity 0.2s;
+}
+
+.rodape-coluna a:hover { opacity: 0.6; }
+
+.rodape-base {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ================= CARRINHO (contador e aviso) ================= */
+.contador {
+  position: absolute; top: -8px; right: -10px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  background: #2b2d2a; color: #fff; border-radius: 99px;
+  font-size: 10px; display: grid; place-items: center;
+}
+.contador[hidden] { display: none; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px);
+  background: #2b2d2a; color: #fff; padding: 14px 24px; border-radius: 99px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  z-index: 9999;
+}
+#toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+
 /* ================= RESPONSIVO ================= */
 @media (max-width: 900px) {
+  .rodape-topo { grid-template-columns: 1fr 1fr; }
+  .rodape-marca { grid-column: 1 / -1; }
   .categorias,
   .grade-produtos { grid-template-columns: repeat(2, 1fr); }
 
@@ -467,4 +591,9 @@ h1, h2, h3, h4, p { margin: 0; }
   .hero { grid-template-columns: 1fr; }
   .hero-texto { padding: 48px 24px; border-radius: 32px; }
   .hero-imagem { min-height: 420px; }
+}
+
+@media (max-width: 700px) {
+  .rodape { padding: 56px 0 28px; }
+  .rodape-base { flex-direction: column; }
 }

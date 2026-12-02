@@ -384,3 +384,20 @@ main { padding: 0 40px 40px; }
   color: #fff;
   transform: scale(1.08);
 }
+
+.icones a { position: relative; }
+
+.contador {
+  position: absolute; top: -8px; right: -10px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  background: #2b2d2a; color: #fff; border-radius: 99px;
+  font-size: 10px; display: grid; place-items: center;
+}
+.contador[hidden] { display: none; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px);
+  background: #2b2d2a; color: #fff; padding: 14px 24px; border-radius: 99px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+#toast.visivel { opacity: 1; transform: translate(-50%, 0); }
