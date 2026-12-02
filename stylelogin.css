@@ -1,0 +1,435 @@
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #fbf9f5;
+  color: #2b2d2a;
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #8f8d87;
+  outline-offset: 3px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  --margem: clamp(20px, 7.4vw, 117px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  background: #fbf9f5;
+}
+
+/* deixa os itens do topo soltos dentro do grid do header */
+.topo-acoes { display: contents; }
+
+/* barra de aviso */
+.aviso {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  padding: 7px 10px;
+  background: #2b2d2a;
+  color: #fff;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* linha fina embaixo do topo */
+.header::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-bottom: 1px solid #e5e1da;
+}
+
+/* logo no canto esquerdo */
+.titulo {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  padding: 16px 0 16px var(--margem);
+  text-align: left;
+}
+
+.titulo h1 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: #2b2d2a;
+}
+
+.titulo h4 {
+  margin: 2px 0 0;
+  font-weight: 400;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8f8d87;
+}
+
+/* menu */
+.menu {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: center;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.menu ul { display: flex; gap: 32px; }
+
+.menu a {
+  font-size: 0.85rem;
+  color: #2b2d2a;
+  transition: color 0.2s;
+}
+
+.menu a:hover { color: #8f8d87; }
+
+/* conta e sacola no canto direito */
+.icones {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: calc(var(--margem) - 10px);
+}
+
+.icones a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 0;
+}
+
+.icones a:focus:not(:focus-visible) { outline: none; }
+
+.icones svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #2b2d2a;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+
+.icones a:hover svg { stroke: #8f8d87; }
+
+/* ===== CONTEÚDO ===== */
+main { padding: 0 40px 70px; }
+
+/* ===== LOGIN / CRIAR CONTA ===== */
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 478px) minmax(0, 448px);
+  align-items: center;
+  justify-content: center;
+  gap: 95px;
+  max-width: 1104px;
+  margin: 0 auto;
+  padding: 66px 0 0;
+}
+
+.login-etiqueta {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a756b;
+}
+
+/* cartão bege (login) */
+.login-boasvindas {
+  padding: 48px;
+  background: #d8cfc2;
+  border-radius: 40px;
+}
+
+/* cartão verde (criar conta) */
+.login-boasvindas.verde { background: #cbd2c5; }
+.login-boasvindas.verde h2 { line-height: 1.2; }
+
+.login-boasvindas h2 {
+  margin: 0 0 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  color: #2b2d2a;
+}
+
+.login-boasvindas p {
+  max-width: 340px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 2;
+  color: #5c5e59;
+}
+
+/* lado do formulário */
+.login-area h2 {
+  margin: 0 0 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 5vw, 3.8rem);
+  line-height: 1;
+  color: #2b2d2a;
+}
+
+.login-sub {
+  margin: 0 0 32px;
+  font-size: 0.85rem;
+  color: #5c5e59;
+}
+
+.campo { margin-bottom: 20px; }
+
+.campo label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #2b2d2a;
+}
+
+.campo input {
+  width: 100%;
+  height: 52px;
+  padding: 0 22px;
+  background: #fff;
+  border: 1px solid #e5e1da;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #2b2d2a;
+  transition: border-color 0.2s;
+}
+
+.campo input:hover { border-color: #cfcac1; }
+
+/* texto de exemplo dentro do campo */
+.campo input::placeholder { color: #9c9a94; }
+
+/* campo com problema */
+.campo input[aria-invalid="true"] { border-color: #c98378; }
+
+/* mensagem de erro */
+.login-erro {
+  margin: 0 0 16px;
+  padding: 12px 20px;
+  background: #f5ddd8;
+  border-radius: 24px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6b2f27;
+}
+
+/* mensagem de sucesso (mesma caixa do erro) */
+.login-erro.sucesso {
+  background: #dfe6d9;
+  color: #2f4a2c;
+}
+
+.btn-entrar {
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+  background: #2b2d2a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-entrar:hover { background: #000; }
+
+/* botão desativado depois de criar a conta */
+.btn-entrar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* botão que é um link (Ir para a loja) */
+.btn-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* botão secundário (Sair da conta) */
+.btn-sair {
+  width: 100%;
+  height: 52px;
+  margin-top: 12px;
+  background: transparent;
+  color: #2b2d2a;
+  border: 1px solid #2b2d2a;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-sair:hover {
+  background: #2b2d2a;
+  color: #fff;
+}
+
+/* dados da conta logada */
+.login-dados {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 22px 26px;
+  background: #eee8e0;
+  border-radius: 28px;
+}
+
+.login-dados dt {
+  margin-bottom: 2px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #7a756b;
+}
+
+.login-dados dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #2b2d2a;
+  overflow-wrap: anywhere;
+}
+
+.login-criar {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #5c5e59;
+}
+
+.login-criar a {
+  padding-bottom: 1px;
+  border-bottom: 1px solid #5c5e59;
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.login-criar a:hover {
+  color: #8f8d87;
+  border-color: #8f8d87;
+}
+
+/* ===== RODAPÉ ===== */
+.footer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  padding: 60px 30px 0;
+  background: #2b2d2a;
+  color: #cfcdc8;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.footer h2 {
+  margin: 0 0 15px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  color: #fff;
+}
+
+.footer h3 {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.footer p { margin: 0; }
+.footer a { display: block; }
+.footer a:hover { color: #fff; }
+
+.footer small {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border-top: 1px solid #44463f;
+  text-align: center;
+  color: #8f8d87;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: minmax(0, 520px);
+    gap: 48px;
+  }
+
+  .menu ul { gap: 20px; }
+}
+
+/* ===== CELULAR ===== */
+@media (max-width: 700px) {
+  .header { grid-template-columns: 1fr auto; }
+  .titulo { padding-left: 20px; }
+  .icones { grid-column: 2; padding-right: 12px; }
+  .menu {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    padding: 0 20px 12px;
+  }
+  .menu ul { flex-wrap: wrap; }
+  .header::before { grid-row: 3; }
+
+  main { padding: 0 20px 48px; }
+
+  .login { padding-top: 40px; }
+  .login-boasvindas { padding: 32px 24px; border-radius: 32px; }
+
+  .footer { grid-template-columns: 1fr; padding: 48px 20px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

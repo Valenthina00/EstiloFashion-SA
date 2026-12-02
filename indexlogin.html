@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Estilo Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylelogin.css">
+</head>
+<body>
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 · 5% off no Pix</p>
+
+    <div class="topo-acoes">
+        <div class="titulo">
+            <h1>Estilo Fashion</h1>
+            <h4>vista sua essência</h4>
+        </div>
+
+        <nav class="icones" aria-label="Atalhos da conta">
+            <a href="indexlogin.html" aria-label="Minha conta" aria-current="page">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            </a>
+            <a href="#" aria-label="Sacola">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </a>
+        </nav>
+    </div>
+
+    <fieldset class="menu">
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="indexsobrenos.html">Sobre nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+</header>
+
+<main>
+    <section class="login" aria-labelledby="titulo-login">
+
+        <!-- cartão bege à esquerda -->
+        <aside class="login-boasvindas">
+            <span class="login-etiqueta">Bem-vinda de volta</span>
+            <h2>Seu estilo continua por aqui.</h2>
+            <p>Acompanhe pedidos, agilize suas compras e guarde suas peças favoritas.</p>
+        </aside>
+
+        <div class="login-area">
+
+            <!-- ===== TELA DE ENTRAR (aparece quando NÃO está logada) ===== -->
+            <div id="area-entrar">
+                <span class="login-etiqueta">Minha conta</span>
+                <h2 id="titulo-login">Entrar</h2>
+                <p class="login-sub">Que bom ter você aqui novamente.</p>
+
+                <form class="login-form" novalidate>
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" autocomplete="email">
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" autocomplete="current-password">
+                    </div>
+
+                    <!-- mensagem de erro (fica escondida até dar erro) -->
+                    <div class="login-erro" id="login-erro" role="alert" hidden></div>
+
+                    <button type="submit" class="btn-entrar">Entrar</button>
+                </form>
+
+                <p class="login-criar">Ainda não tem uma conta? <a href="indexcriarconta.html">Criar conta</a></p>
+            </div>
+
+            <!-- ===== TELA DE LOGADA (aparece quando JÁ está logada) ===== -->
+            <div id="area-logada" hidden>
+                <span class="login-etiqueta">Minha conta</span>
+                <h2 id="ola">Olá!</h2>
+                <p class="login-sub">Você já está logada. Que bom ter você por aqui.</p>
+
+                <dl class="login-dados">
+                    <div>
+                        <dt>Nome</dt>
+                        <dd id="dado-nome"></dd>
+                    </div>
+                    <div>
+                        <dt>E-mail</dt>
+                        <dd id="dado-email"></dd>
+                    </div>
+                    <div id="linha-telefone">
+                        <dt>Telefone</dt>
+                        <dd id="dado-telefone"></dd>
+                    </div>
+                </dl>
+
+                <a href="indexinicio.html" class="btn-entrar btn-link">Ir para a loja</a>
+                <button type="button" class="btn-sair" id="btn-sair">Sair da conta</button>
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="indexprodutos.html">Todos os produtos</a>
+        <a href="indexsobrenos.html">Sobre nós</a>
+        <a href="indexcontato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafeminina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script>
+  const form = document.querySelector('.login-form');
+  const campoEmail = document.getElementById('email');
+  const campoSenha = document.getElementById('senha');
+  const caixaErro = document.getElementById('login-erro');
+  const areaEntrar = document.getElementById('area-entrar');
+  const areaLogada = document.getElementById('area-logada');
+
+  // Conta de teste (sempre funciona)
+  const CONTA_TESTE = {
+    nome: 'Cliente Teste',
+    telefone: '',
+    email: 'cliente@estilofashion.com.br',
+    senha: '123456'
+  };
+
+  const emailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+
+  /* ---------- armazenamento (contas e sessão) ---------- */
+  function lerContas() {
+    let lista = [];
+    try {
+      const salvo = JSON.parse(localStorage.getItem('contasEstilo'));
+      if (Array.isArray(salvo)) lista = salvo;
+    } catch (erro) {}
+
+    // aproveita a conta guardada pela versão anterior
+    try {
+      const antiga = JSON.parse(localStorage.getItem('contaEstilo'));
+      if (antiga && antiga.email && !lista.some((c) => c.email === antiga.email)) {
+        lista.push(antiga);
+      }
+    } catch (erro) {}
+
+    return lista;
+  }
+
+  function lerSessao() {
+    try { return JSON.parse(localStorage.getItem('sessaoEstilo')); } catch (erro) { return null; }
+  }
+
+  function salvarSessao(conta) {
+    try {
+      localStorage.setItem('sessaoEstilo', JSON.stringify({
+        nome: conta.nome,
+        email: conta.email,
+        telefone: conta.telefone || ''
+      }));
+    } catch (erro) {}
+  }
+
+  function encerrarSessao() {
+    try { localStorage.removeItem('sessaoEstilo'); } catch (erro) {}
+  }
+
+  /* ---------- troca entre as duas telas ---------- */
+  function mostrarLogada(sessao) {
+    const primeiroNome = (sessao.nome || '').trim().split(/\s+/)[0] || 'cliente';
+
+    document.getElementById('ola').textContent = 'Olá, ' + primeiroNome;
+    document.getElementById('dado-nome').textContent = sessao.nome || '-';
+    document.getElementById('dado-email').textContent = sessao.email;
+
+    const linhaTelefone = document.getElementById('linha-telefone');
+    linhaTelefone.hidden = !sessao.telefone;
+    document.getElementById('dado-telefone').textContent = sessao.telefone || '';
+
+    areaEntrar.hidden = true;
+    areaLogada.hidden = false;
+  }
+
+  function mostrarEntrar() {
+    areaLogada.hidden = true;
+    areaEntrar.hidden = false;
+    form.reset();
+    limparErro();
+    campoEmail.focus();
+  }
+
+  /* ---------- erros ---------- */
+  function mostrarErro(mensagem, camposComErro) {
+    caixaErro.textContent = mensagem;
+    caixaErro.hidden = false;
+
+    [campoEmail, campoSenha].forEach((campo) => {
+      campo.setAttribute('aria-invalid', camposComErro.includes(campo) ? 'true' : 'false');
+    });
+
+    camposComErro[0].focus();
+  }
+
+  function limparErro() {
+    caixaErro.hidden = true;
+    caixaErro.textContent = '';
+    campoEmail.removeAttribute('aria-invalid');
+    campoSenha.removeAttribute('aria-invalid');
+  }
+
+  // o erro some assim que a pessoa volta a digitar
+  campoEmail.addEventListener('input', limparErro);
+  campoSenha.addEventListener('input', limparErro);
+
+  /* ---------- enviar o formulário ---------- */
+  form.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+
+    const email = campoEmail.value.trim().toLowerCase();
+    const senha = campoSenha.value;
+
+    if (!email) {
+      mostrarErro('Informe seu e-mail.', [campoEmail]);
+      return;
+    }
+
+    if (!emailValido(email)) {
+      mostrarErro('E-mail inválido. Confira se digitou corretamente.', [campoEmail]);
+      return;
+    }
+
+    if (!senha) {
+      mostrarErro('Informe sua senha.', [campoSenha]);
+      return;
+    }
+
+    const contas = lerContas().concat([CONTA_TESTE]);
+    const conta = contas.find((c) => c.email === email);
+
+    if (!conta) {
+      mostrarErro('E-mail não cadastrado. Confira o e-mail ou crie uma conta.', [campoEmail]);
+      return;
+    }
+
+    if (conta.senha !== senha) {
+      mostrarErro('Senha incorreta. Tente novamente.', [campoSenha]);
+      return;
+    }
+
+    // login correto: guarda a sessão e já mostra a conta logada
+    salvarSessao(conta);
+    mostrarLogada(conta);
+  });
+
+  document.getElementById('btn-sair').addEventListener('click', function () {
+    encerrarSessao();
+    mostrarEntrar();
+  });
+
+  /* ---------- ao abrir a página: se já está logada, mostra a conta ---------- */
+  const sessaoAtual = lerSessao();
+  if (sessaoAtual && sessaoAtual.email) {
+    mostrarLogada(sessaoAtual);
+  }
+</script>
+</body>
+</html>
