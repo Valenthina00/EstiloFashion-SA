@@ -1,5 +1,5 @@
 // ===== FILTROS, BUSCA E ORDENAÇÃO =====
-// Usado em indexprodutos.html e abavestidos.html
+// Usado em indexprodutos.html e abafilros.html
 // Tudo fica dentro de (function () { ... })() para não conflitar
 // com nomes de variáveis de scriptcarrinho.js e carrinho-global.js
 
@@ -96,7 +96,7 @@
         if (categoria === 'vestidos') return;
         location.href = 'indexprodutos.html' + (categoria === 'todos' ? '' : '#' + categoria);
       } else if (categoria === 'vestidos') {
-        location.href = 'abafiltros.html';
+        location.href = 'abafilros.html';
       } else {
         categoriaAtiva = categoria;
         marcarBotaoAtivo();

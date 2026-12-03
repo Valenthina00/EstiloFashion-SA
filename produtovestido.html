@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto | Estilo Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styleprodutos.css">
+    <link rel="stylesheet" href="produtovestido.css">
+</head>
+<body>
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="topo-acoes">
+        <div class="titulo">
+            <h1>Estilo Fashion</h1>
+            <h4>vista a sua essência</h4>
+        </div>
+
+        <nav class="icones">
+
+        </nav>
+    </div>
+
+    <nav class="icones">
+        <a href="indexlogin.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="indexsobrenos.html">Sobre Nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+</header>
+
+<main class="pagina-produto">
+
+    <!-- filtro de categorias -->
+    <nav class="categorias-nav" aria-label="Categorias">
+        <a href="indexprodutos.html" data-categoria="todos">Todos</a>
+        <a href="abafilros.html" data-categoria="vestidos">Vestidos</a>
+        <a href="indexprodutos.html#blusas" data-categoria="blusas">Blusas</a>
+        <a href="indexprodutos.html#calcas" data-categoria="calcas">Calças</a>
+        <a href="indexprodutos.html#camisas" data-categoria="camisas">Camisas</a>
+        <a href="indexprodutos.html#conjuntos" data-categoria="conjuntos">Conjuntos</a>
+        <a href="indexprodutos.html#acessorios" data-categoria="acessorios">Acessórios</a>
+    </nav>
+
+    <p class="migalhas" id="migalhas"></p>
+
+    <!-- produto -->
+    <section class="produto-detalhe" id="detalhe" hidden>
+
+        <div class="galeria">
+            <div class="galeria-principal">
+                <img id="foto-principal" src="" alt="">
+                <button type="button" class="seta-galeria esquerda" id="foto-anterior" aria-label="Foto anterior">‹</button>
+                <button type="button" class="seta-galeria direita" id="foto-proxima" aria-label="Próxima foto">›</button>
+            </div>
+            <div class="miniaturas" id="miniaturas"></div>
+        </div>
+
+        <div class="dados">
+            <span class="selo">NOVA COLEÇÃO</span>
+            <h2 id="produto-nome"></h2>
+            <p class="preco" id="produto-preco"></p>
+            <p class="parcelas" id="produto-parcelas"></p>
+
+            <div class="bloco">
+                <h3>Cor: <span id="cor-nome"></span></h3>
+                <div class="cores" id="cores"></div>
+            </div>
+
+            <div class="bloco">
+                <h3>Tamanho: <span id="tamanho-nome">escolha um</span></h3>
+                <div class="tamanhos" id="tamanhos"></div>
+            </div>
+
+            <p class="aviso-tamanho" id="aviso-tamanho" role="alert"></p>
+
+            <button type="button" class="btn-sacola" id="btn-sacola">Adicionar na sacola</button>
+
+            <div class="descricao">
+                <h3>Descrição</h3>
+                <p id="produto-descricao"></p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- se o endereço não tiver um produto válido -->
+    <section class="nao-encontrado" id="nao-encontrado" hidden>
+        <h2>Produto não encontrado</h2>
+        <p>Não achamos essa peça. Que tal ver a coleção completa?</p>
+        <a href="indexprodutos.html" class="btn-voltar">Ver produtos</a>
+    </section>
+
+</main>
