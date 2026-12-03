@@ -1,7 +1,4 @@
-// ===== FILTROS, BUSCA E ORDENAÇÃO =====
-// Usado em indexprodutos.html e abafilros.html
-// Tudo fica dentro de (function () { ... })() para não conflitar
-// com nomes de variáveis de scriptcarrinho.js e carrinho-global.js
+
 
 (function () {
   const grade = document.querySelector('.grade-produtos');
@@ -17,6 +14,36 @@
 
   const ehAbaVestidos = document.body.dataset.pagina === 'vestidos';
 
+  // tira acento, maiúscula e o "s" final: "Calças" -> "calca", "blusas" -> "blusa"
+  function norm(texto) {
+    return (texto || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .trim().replace(/s$/, '');
+  }
+
+  // se o card não tiver data-categoria, descobre pela primeira palavra do nome
+  const PALAVRA_PARA_CATEGORIA = {
+    vestido: 'vestidos', blusa: 'blusas', calca: 'calcas', camisa: 'camisas',
+    conjunto: 'conjuntos', sandalia: 'acessorios', bolsa: 'acessorios',
+    cinto: 'acessorios', brinco: 'acessorios', colar: 'acessorios'
+  };
+
+  function nomeDo(produto) {
+    return produto.querySelector('h3').textContent;
+  }
+
+  function categoriaDo(produto) {
+    if (produto.dataset.categoria) return norm(produto.dataset.categoria);
+    const primeira = norm(nomeDo(produto).split(' ')[0]);
+    return norm(PALAVRA_PARA_CATEGORIA[primeira] || primeira);
+  }
+
+  function precoDo(produto) {
+    if (produto.dataset.preco) return parseFloat(produto.dataset.preco);
+    const texto = (produto.querySelector('.informacoes p') || {}).textContent || '0';
+    return Number(texto.replace('R$', '').replace(/\./g, '').replace(',', '.').trim()) || 0;
+  }
+
   // guarda a ordem original dos produtos ("Mais Relevantes")
   const todos = Array.from(grade.querySelectorAll('.produto'));
 
@@ -27,10 +54,6 @@
   if (!ehAbaVestidos && location.hash) {
     const valida = Array.from(botoes).some(b => b.dataset.categoria === location.hash.slice(1));
     if (valida) categoriaAtiva = location.hash.slice(1);
-  }
-
-  function nomeDo(produto) {
-    return produto.querySelector('h3').textContent;
   }
 
   function marcarBotaoAtivo() {
@@ -44,7 +67,7 @@
 
     // 1) filtra por categoria + busca (nome ou cor)
     let lista = todos.filter(p => {
-      const naCategoria = categoriaAtiva === 'todos' || p.dataset.categoria === categoriaAtiva;
+      const naCategoria = categoriaAtiva === 'todos' || categoriaDo(p) === norm(categoriaAtiva);
       const naBusca =
         nomeDo(p).toLowerCase().includes(termo) ||
         (p.dataset.cor || '').toLowerCase().includes(termo);
@@ -54,10 +77,10 @@
     // 2) ordena
     switch (ordem.value) {
       case 'menor preço':
-        lista.sort((a, b) => parseFloat(a.dataset.preco) - parseFloat(b.dataset.preco));
+        lista.sort((a, b) => precoDo(a) - precoDo(b));
         break;
       case 'maior preço':
-        lista.sort((a, b) => parseFloat(b.dataset.preco) - parseFloat(a.dataset.preco));
+        lista.sort((a, b) => precoDo(b) - precoDo(a));
         break;
       case 'nome A-Z':
         lista.sort((a, b) => nomeDo(a).localeCompare(nomeDo(b), 'pt-BR'));

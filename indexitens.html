@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto | Estilo Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styleitens.css">
+</head>
+<body>
+
+<p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+<header class="cabecalho">
+  <div class="cab-inner">
+    <a class="cab-logo" href="indexinicio.html" aria-label="Estilo Fashion, página inicial">
+      <span class="cab-logo-nome">Estilo Fashion</span>
+      <span class="cab-logo-frase">vista a sua essência</span>
+    </a>
+
+    <nav class="cab-menu" aria-label="Menu principal">
+      <a href="indexinicio.html">Início</a>
+      <a href="indexprodutos.html">Produtos</a>
+      <a href="indexsobrenos.html">Sobre nós</a>
+      <a href="indexcontato.html">Contato</a>
+    </nav>
+
+    <div class="cab-icones">
+      <a href="indexlogin.html" aria-label="Minha conta">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </a>
+       <a href="carrinho.html" aria-label="Sacola">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                <span class="contador" id="contador" hidden>0</span>
+            </a>
+    </div>
+  </div>
+</header>
+
+<main class="produto-pagina">
+  <div class="detalhe" id="detalhe"></div>
+</main>
+
+<dialog id="guia" class="guia">
+  <h2>Guia de medidas</h2>
+  <p>Medidas do corpo em centímetros.</p>
+  <div class="guia-tabela">
+    <table>
+      <thead><tr><th>Tamanho</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr></thead>
+      <tbody>
+        <tr><td>PP</td><td>80–84</td><td>62–66</td><td>88–92</td></tr>
+        <tr><td>P</td><td>85–89</td><td>67–71</td><td>93–97</td></tr>
+        <tr><td>M</td><td>90–94</td><td>72–76</td><td>98–102</td></tr>
+        <tr><td>G</td><td>95–99</td><td>77–81</td><td>103–107</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="guia-fechar" id="guia-fechar">Fechar</button>
+</dialog>
+
+<footer class="footer" id="contato">
+  <div>
+    <h2>Estilo Fashion</h2>
+    <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+  </div>
+
+  <div>
+    <h3>Navegue</h3>
+    <a href="indexprodutos.html">Todos os produtos</a>
+    <a href="indexsobrenos.html">Sobre nós</a>
+    <a href="indexcontato.html">Contato</a>
+  </div>
+
+  <div>
+    <h3>Atendimento</h3>
+    <p>Segunda a sexta, 9h às 18h</p>
+    <p>lojafemenina@estilofashion.com.br</p>
+  </div>
+
+  <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script src="itens.js"></script>
+</body>
+</html>

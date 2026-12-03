@@ -1,0 +1,132 @@
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbf9f5; color: #2b2d2a; font-family: 'Manrope', sans-serif; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #2b2d2a; outline-offset: 3px; }
+
+/* ===== AVISO + CABEÇALHO ===== */
+.aviso { margin: 0; padding: 10px; background: #2b2d2a; color: #fff; text-align: center; font-size: .75rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+
+.cabecalho { position: sticky; top: 0; z-index: 20; background: #fbf9f5; border-bottom: 1px solid #e5e1da; }
+.cab-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1392px; margin: 0 auto; padding: 16px 36px 16px 24px; }
+.cab-logo { display: block; line-height: 1; }
+.cab-logo-nome { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.75rem; line-height: 1.1; }
+.cab-logo-frase { display: block; margin-top: 2px; font-size: .5rem; letter-spacing: .25em; text-transform: uppercase; color: #8f8d87; }
+.cab-menu { display: flex; gap: 32px; }
+.cab-menu a { font-size: .85rem; }
+.cab-menu a:hover { color: #8f8d87; }
+.cab-icones { display: flex; gap: 32px; }
+.cab-icones a { position: relative; display: flex; }
+.cab-icones svg { width: 20px; height: 20px; fill: none; stroke: #2b2d2a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.contador { position: absolute; top: -8px; right: -10px; min-width: 17px; height: 17px; padding: 0 4px; background: #2b2d2a; color: #fff; border-radius: 99px; font-size: 10px; display: grid; place-items: center; }
+
+/* ===== PRODUTO ===== */
+.produto-pagina { max-width: 1392px; margin: 0 auto; padding: 32px 24px 56px; }
+.detalhe { display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.nao-encontrado { grid-column: 1 / -1; padding: 60px 0; color: #5c5e59; }
+.nao-encontrado a { text-decoration: underline; }
+
+.detalhe-foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; }
+
+.detalhe-info { padding-top: 72px; }
+.detalhe-categoria { margin: 0 0 14px; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #8f8d87; }
+.detalhe-nome { margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.02; }
+.detalhe-preco { margin: 0 0 24px; font-size: 1.3rem; font-weight: 500; }
+.detalhe-descricao { max-width: 520px; margin: 0 0 32px; font-size: .9rem; line-height: 2; color: #5c5e59; }
+
+.bloco { padding: 24px 0; border-top: 1px solid #e5e1da; }
+.bloco-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.rotulo { margin: 0; font-size: .75rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
+.link-guia { padding: 0; border: none; background: none; font-size: .75rem; color: #8f8d87; text-decoration: underline; }
+.link-guia:hover { color: #2b2d2a; }
+
+/* botões de tamanho */
+.tamanhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.tamanho { min-width: 44px; height: 44px; padding: 0 18px; border: 1px solid #e5e1da; border-radius: 999px; background: #fff; color: #2b2d2a; font-size: .85rem; transition: background .2s, color .2s, border-color .2s; }
+.tamanho:hover { border-color: #2b2d2a; }
+.tamanho.ativo { background: #2b2d2a; border-color: #2b2d2a; color: #fff; }
+
+/* cores */
+.cores { display: flex; gap: 10px; }
+.cor { width: 34px; height: 34px; padding: 0; border: 1px solid #e5e1da; border-radius: 50%; transition: box-shadow .2s; }
+.cor.ativo { box-shadow: 0 0 0 3px #fbf9f5, 0 0 0 4px #2b2d2a; }
+
+/* quantidade */
+.bloco-quantidade { display: flex; justify-content: space-between; align-items: center; }
+.quantidade-controle { display: flex; align-items: center; height: 46px; border: 1px solid #e5e1da; border-radius: 999px; }
+.quantidade-controle button { width: 42px; height: 100%; border: none; border-radius: 999px; background: none; font-size: 1.1rem; color: #2b2d2a; }
+.quantidade-controle button:hover { background: #efe9e0; }
+.quantidade-controle output { min-width: 28px; text-align: center; font-size: .8rem; }
+
+/* botões: sacola e favoritos */
+.acoes { display: grid; gap: 12px; margin-top: 20px; }
+.btn-comprar, .btn-favorito { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border-radius: 999px; font-size: .85rem; transition: background .2s, transform .2s, border-color .2s; }
+.btn-comprar { height: 52px; border: 1px solid #2b2d2a; background: #2b2d2a; color: #fff; font-weight: 600; }
+.btn-comprar:hover { background: #000; transform: translateY(-1px); }
+.btn-favorito { height: 54px; border: 1px solid #e5e1da; background: transparent; color: #2b2d2a; font-weight: 500; }
+.btn-favorito:hover { border-color: #2b2d2a; }
+.btn-comprar svg, .btn-favorito svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.btn-favorito.salvo svg { fill: #2b2d2a; }
+
+/* garantias (troca e compra segura) */
+.garantias { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.garantias p { margin: 0; height: 48px; display: grid; place-items: center; padding: 0 16px; border-radius: 999px; background: #efe9e0; color: #5c5e59; font-size: .75rem; text-align: center; }
+
+/* guia de medidas */
+.guia { width: min(480px, calc(100% - 40px)); padding: 32px; border: none; border-radius: 16px; background: #fbf9f5; color: #2b2d2a; }
+.guia::backdrop { background: rgba(43, 45, 42, .45); }
+.guia h2 { margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 2rem; }
+.guia p { margin: 0 0 20px; font-size: .85rem; color: #5c5e59; }
+.guia-tabela { overflow-x: auto; }
+.guia table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.guia th, .guia td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e5e1da; }
+.guia th { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #8f8d87; }
+.guia-fechar { margin-top: 24px; height: 44px; padding: 0 24px; border: 1px solid #2b2d2a; border-radius: 999px; background: #2b2d2a; color: #fff; font-size: .85rem; }
+
+/* aviso (toast) */
+#toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); background: #2b2d2a; color: #fff; padding: 14px 24px; border-radius: 99px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 30; }
+#toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== RODAPÉ (igual ao original) ===== */
+.footer { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding: 60px 30px 0; background: #2b2d2a; color: #cfcdc8; font-size: .9rem; line-height: 1.9; }
+.footer h2 { margin: 0 0 15px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 2.2rem; color: #fff; }
+.footer h3 { margin: 0 0 10px; font-size: .75rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; color: #fff; }
+.footer p { margin: 0; }
+.footer a { display: block; }
+.footer a:hover { color: #fff; }
+.footer small { grid-column: 1 / -1; padding: 22px; border-top: 1px solid #44463f; text-align: center; color: #8f8d87; }
+
+/* ===== TABLET E CELULAR ===== */
+@media (max-width: 900px) {
+  .detalhe { grid-template-columns: 1fr; gap: 0; }
+  .detalhe-foto img { border-radius: 24px; aspect-ratio: 4 / 5; }
+  .detalhe-info { padding-top: 32px; }
+}
+@media (max-width: 700px) {
+  .cab-inner { flex-wrap: wrap; padding: 12px 20px; }
+  .cab-menu { order: 3; width: 100%; padding-top: 8px; gap: 24px; }
+  .cab-icones { gap: 24px; }
+  .produto-pagina { padding: 20px 20px 48px; }
+  .garantias { grid-template-columns: 1fr; }
+  .footer { grid-template-columns: 1fr; }
+}
+
+.icones a { position: relative; }
+
+.contador {
+  position: absolute; top: -8px; right: -10px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  background: #2b2d2a; color: #fff; border-radius: 99px;
+  font-size: 10px; display: grid; place-items: center;
+}
+.contador[hidden] { display: none; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px);
+  background: #2b2d2a; color: #fff; padding: 14px 24px; border-radius: 99px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+#toast.visivel { opacity: 1; transform: translate(-50%, 0); }

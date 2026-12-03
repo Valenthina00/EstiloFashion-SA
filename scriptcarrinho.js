@@ -30,11 +30,16 @@ function salvar() {
 const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const el = id => document.getElementById(id);
 
+// cada linha do carrinho tem uma chave única (produto + tamanho + cor).
+// itens antigos, sem chave, usam o próprio id.
+const chaveDe = i => i.chave || String(i.id);
+
 // ============================================================
 // AÇÕES
 // ============================================================
 function adicionar(produto) {
-  const existente = itens.find(i => i.id === produto.id);
+  const chave = produto.chave || String(produto.id);
+  const existente = itens.find(i => chaveDe(i) === chave);
 
   if (existente) {
     if (existente.qtd >= LIMITE_POR_ITEM) {
@@ -43,7 +48,16 @@ function adicionar(produto) {
     }
     existente.qtd++;
   } else {
-    itens.push({ id: produto.id, nome: produto.nome, preco: produto.preco, imagem: produto.imagem || "", qtd: 1 });
+    itens.push({
+      id: produto.id,
+      chave: chave,
+      nome: produto.nome,
+      preco: produto.preco,
+      imagem: produto.imagem || "",
+      tamanho: produto.tamanho || "",
+      cor: produto.cor || "",
+      qtd: 1
+    });
   }
   salvar();
   render();
@@ -51,21 +65,21 @@ function adicionar(produto) {
   return true;
 }
 
-function alterarQtd(id, delta) {
-  const item = itens.find(i => i.id === id);
+function alterarQtd(chave, delta) {
+  const item = itens.find(i => chaveDe(i) === chave);
   if (!item) return;
   const nova = item.qtd + delta;
 
   if (nova > LIMITE_POR_ITEM) { avisar(`Limite de ${LIMITE_POR_ITEM} unidades por item atingido.`); return; }
-  if (nova < 1) { remover(id); return; }
+  if (nova < 1) { remover(chave); return; }
 
   item.qtd = nova;
   salvar();
   render();
 }
 
-function remover(id) {
-  itens = itens.filter(i => i.id !== id);
+function remover(chave) {
+  itens = itens.filter(i => chaveDe(i) !== chave);
   salvar();
   render();
 }
@@ -100,20 +114,25 @@ function render() {
   const lista = el("lista");
   if (lista) {
     lista.innerHTML = itens.map(i => {
+      const k = chaveDe(i);
       const noLimite = i.qtd >= LIMITE_POR_ITEM;
+      const variacao = (i.tamanho || i.cor)
+        ? `<p class="variacao">${[i.tamanho ? "Tamanho " + i.tamanho : "", i.cor].filter(Boolean).join(" · ")}</p>`
+        : "";
       return `
       <article class="item">
         <div class="foto" style="${i.imagem ? `background-image:url('${i.imagem}')` : ""}"></div>
         <div>
           <h3>${i.nome}</h3>
+          ${variacao}
           <p class="preco-unit">${brl(i.preco)} cada</p>
-          <button class="remover" data-remover="${i.id}">Remover</button>
+          <button class="remover" data-remover="${k}">Remover</button>
         </div>
         <div class="direita">
           <div class="qtd" role="group" aria-label="Quantidade de ${i.nome}">
-            <button data-menos="${i.id}" aria-label="Diminuir">−</button>
+            <button data-menos="${k}" aria-label="Diminuir">−</button>
             <span>${i.qtd}</span>
-            <button data-mais="${i.id}" aria-label="Aumentar" ${noLimite ? "disabled" : ""}>+</button>
+            <button data-mais="${k}" aria-label="Aumentar" ${noLimite ? "disabled" : ""}>+</button>
           </div>
           ${noLimite ? `<span class="aviso-limite">Máximo de ${LIMITE_POR_ITEM} unidades</span>` : ""}
           <span class="subtotal-item">${brl(i.qtd * i.preco)}</span>
@@ -162,9 +181,9 @@ document.addEventListener("click", e => {
   if (!alvo) return;
 
   if (alvo.dataset.add)     adicionar(PRODUTOS.find(p => p.id === Number(alvo.dataset.add)));
-  if (alvo.dataset.mais)    alterarQtd(Number(alvo.dataset.mais), +1);
-  if (alvo.dataset.menos)   alterarQtd(Number(alvo.dataset.menos), -1);
-  if (alvo.dataset.remover) remover(Number(alvo.dataset.remover));
+  if (alvo.dataset.mais)    alterarQtd(alvo.dataset.mais, +1);
+  if (alvo.dataset.menos)   alterarQtd(alvo.dataset.menos, -1);
+  if (alvo.dataset.remover) remover(alvo.dataset.remover);
 });
 
 if (el("limpar")) el("limpar").addEventListener("click", esvaziar);
