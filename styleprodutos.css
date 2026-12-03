@@ -307,6 +307,9 @@ main { padding: 0 40px 40px; }
 }
 #toast.visivel { opacity: 1; transform: translate(-50%, 0); }
 
+.produto { cursor: pointer; }
+.produto:focus-visible { outline: 2px solid #2b2d2a; outline-offset: 6px; border-radius: 16px; }
+
 /* ===== RODAPÉ ===== */
 .footer {
   display: grid;

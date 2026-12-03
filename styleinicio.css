@@ -355,6 +355,9 @@ h1, h2, h3, h4, p { margin: 0; }
   border-radius: 28px;
 }
 
+.produto a { display: block; }
+.informacoes h3 a:hover { opacity: .6; }
+
 .etiqueta {
   position: absolute;
   top: 16px;
