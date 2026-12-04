@@ -130,3 +130,4 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
 }
 #toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+

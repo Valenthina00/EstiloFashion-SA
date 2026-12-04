@@ -1,59 +1,121 @@
 (function () {
+  // ===== TABELAS DE MEDIDAS POR TIPO DE PEÇA (edite à vontade) =====
+  var TABELAS = {
+    roupa: {
+      colunas: ['Busto', 'Cintura', 'Quadril'],
+      linhas: {
+        'PP': ['80–84', '62–66', '88–92'],
+        'P':  ['85–89', '67–71', '93–97'],
+        'M':  ['90–94', '72–76', '98–102'],
+        'G':  ['95–99', '77–81', '103–107'],
+        'GG': ['100–104', '82–86', '108–112'],
+        'G3': ['105–109', '87–91', '113–117']
+      }
+    },
+    vestido: {
+      colunas: ['Busto', 'Cintura', 'Quadril', 'Comprimento'],
+      linhas: {
+        'PP': ['80–84', '62–66', '88–92', '104'],
+        'P':  ['85–89', '67–71', '93–97', '105'],
+        'M':  ['90–94', '72–76', '98–102', '106'],
+        'G':  ['95–99', '77–81', '103–107', '107'],
+        'GG': ['100–104', '82–86', '108–112', '108'],
+        'G3': ['105–109', '87–91', '113–117', '109']
+      }
+    },
+    casaco: {
+      colunas: ['Busto', 'Ombro', 'Manga'],
+      linhas: {
+        'PP': ['80–84', '37', '59'],
+        'P':  ['85–89', '38', '60'],
+        'M':  ['90–94', '39', '61'],
+        'G':  ['95–99', '40', '62'],
+        'GG': ['100–104', '41', '63'],
+        'G3': ['105–109', '42', '64']
+      }
+    },
+    calca: {
+      colunas: ['Cintura', 'Quadril', 'Comprimento'],
+      linhas: {
+        '36': ['66–70', '92–96', '100'],
+        '38': ['70–74', '96–100', '101'],
+        '40': ['74–78', '100–104', '102'],
+        '42': ['78–82', '104–108', '103'],
+        '44': ['82–86', '108–112', '104'],
+        '46': ['86–90', '112–116', '105'],
+        '48': ['90–94', '116–120', '106']
+      }
+    },
+    calcado: {
+      colunas: ['Comprimento do pé'],
+      linhas: {
+        '34': ['22,1'],
+        '35': ['22,8'],
+        '36': ['23,5'],
+        '37': ['24,2'],
+        '38': ['24,8'],
+        '39': ['25,5'],
+        '40': ['26,2']
+      }
+    }
+  };
+
   // ===== DADOS DOS PRODUTOS (edite à vontade) =====
+  // tabela: qual tabela de medidas o guia usa (roupa, vestido, casaco, calca, calcado)
   var CATALOGO = {
     'blusa-serena': {
       nome: 'Blusa Serena', preco: 129.90, categoria: 'Blusas',
       descricao: 'Blusa delicada de mangas longas e textura sutil, feita para combinações descomplicadas.',
-      tamanhos: ['PP', 'P', 'M', 'G'], guia: true,
+      tamanhos: ['PP', 'P', 'M', 'G', 'GG'], guia: true, tabela: 'roupa',
       cores: [{ nome: 'Baunilha', hex: '#e8dfcb' }, { nome: 'Rosé', hex: '#b88480' }],
       img: 'https://s.uniquechic.com.br/product/2026/09/tbl67-e50-10-2000x3000-1809192909.jpg?format=webp'
     },
     'conjunto-horizonte': {
       nome: 'Conjunto Horizonte', preco: 329.90, categoria: 'Conjuntos',
       descricao: 'Conjunto de duas peças com caimento fluido, pensado para ser usado junto ou separado.',
-      tamanhos: ['P', 'M', 'G'], guia: true,
+      tamanhos: ['P', 'M', 'G', 'GG'], guia: true, tabela: 'roupa',
       cores: [{ nome: 'Areia', hex: '#d9c7ad' }, { nome: 'Grafite', hex: '#5a5c58' }],
       img: 'https://secretocloset.com.br/cdn/shop/files/41_1f898c8a-1b8b-4370-9b6c-6dac929ad006.png?v=1793145317&width=1200'
     },
     'calca-alba': {
       nome: 'Calça Alba', preco: 199.90, categoria: 'Calças',
       descricao: 'Calça pantalona de cintura alta, com perna ampla e caimento confortável para o dia todo.',
-      tamanhos: ['36', '38', '40', '42'], guia: false,
+      tamanhos: ['36', '38', '40', '42', '44', '46', '48'], guia: true, tabela: 'calca',
       cores: [{ nome: 'Jeans claro', hex: '#9db4cc' }, { nome: 'Jeans escuro', hex: '#35465c' }],
       img: 'https://static.stealthelook.com.br/wp-content/uploads/2025/03/modelos-de-calca-jeans-tendencia-pantalona-20250311134100.jpg'
     },
     'camisa-brisa': {
       nome: 'Camisa Brisa', preco: 159.90, categoria: 'Camisas',
       descricao: 'Camisa clássica de tecido leve e corte reto, daquelas que combinam com tudo.',
-      tamanhos: ['PP', 'P', 'M', 'G'], guia: true,
+      tamanhos: ['PP', 'P', 'M', 'G', 'GG', 'G3'], guia: true, tabela: 'roupa',
       cores: [{ nome: 'Branco', hex: '#f4f2ee' }, { nome: 'Azul névoa', hex: '#b9c8d6' }],
       img: 'https://principessa.cdn.magazord.com.br/img/2023/07/blog/67585/camisas-brancas-tradicionais-e-eternas.jpg?ims=459x611'
     },
     'vestido-lumiere': {
       nome: 'Vestido Lumiére', preco: 239.90, categoria: 'Vestidos',
       descricao: 'Vestido midi elegante em tecido de toque acetinado, com mangas em caimento suave.',
-      tamanhos: ['P', 'M', 'G'], guia: true,
-      cores: [{ nome: 'Verde oliva', hex: '#7b8465' }, { nome: 'Vinho', hex: '#6e2f3a' }],
+      tamanhos: ['PP', 'P', 'M', 'G', 'GG', 'G3'], guia: true, tabela: 'vestido',
+      cores: [{ nome: 'Azul Celeste', hex: '#87ceeb' }, { nome: 'Verde Lima', hex: '#32cd32' }],
       img: 'https://images.tcdn.com.br/img/img_prod/690699/vestido_eloisa_um_modelo_elegante_midi_confeccionado_com_tecido_de_toque_seda_e_as_mangas_no_musseli_13655_1_c4316576951d33e872fb9879be362c3d.jpg'
     },
     'conjunto-essencia': {
       nome: 'Conjunto Essência', preco: 349.90, categoria: 'Conjuntos',
       descricao: 'Conjunto sofisticado com modelagem estruturada, ideal do trabalho ao jantar.',
-      tamanhos: ['P', 'M', 'G'], guia: true,
+      tamanhos: ['P', 'M', 'G', 'GG', 'G3'], guia: true, tabela: 'roupa',
       cores: [{ nome: 'Off white', hex: '#ece6da' }, { nome: 'Preto', hex: '#2b2d2a' }],
       img: 'https://cherrymodas.com/cdn/shop/files/177510668738e747457f78502bb5cf7f4a569dbd1a_thumbnail.webp?v=1792522425&width=832'
     },
     'casaco-aurora': {
       nome: 'Casaco Aurora', preco: 289.90, categoria: 'Casacos',
       descricao: 'Casaco de corte alongado, com toque macio e acabamento cuidadoso para os dias mais frios.',
-      tamanhos: ['P', 'M', 'G'], guia: true,
+      tamanhos: ['P', 'M', 'G', 'GG'], guia: true, tabela: 'casaco',
       cores: [{ nome: 'Caramelo', hex: '#b58a5c' }, { nome: 'Cinza mescla', hex: '#a7a7a3' }],
       img: 'https://tatamartello.cdn.magazord.com.br/img/2025/06/blog/25525/mulher-usando-um-casaco-feminino.jpeg'
     },
     'sandalia-nuvem': {
       nome: 'Sandália Nuvem', preco: 189.90, categoria: 'Acessórios',
       descricao: 'Sandália leve com palmilha macia, para caminhar o dia inteiro com conforto.',
-      tamanhos: ['35', '36', '37', '38', '39'], guia: false,
+      tamanhos: ['34', '35', '36', '37', '38', '39', '40'], guia: true, tabela: 'calcado',
       cores: [{ nome: 'Nude', hex: '#d8bfa6' }, { nome: 'Preto', hex: '#2b2d2a' }],
       img: 'https://lorenarodovalho.com.br/wp-content/uploads/2025/02/bf2bf493-464e-4f3b-be22-dc5024549787.jpg'
     }
@@ -221,15 +283,20 @@
 
     if (existente) {
       existente.qtd += estado.qtd;
+      // completa itens antigos que foram salvos sem descrição ou cor
+      existente.descricao = p.descricao;
+      existente.corHex = p.cores[estado.cor].hex;
     } else {
       carrinho.push({
         id: id,
         chave: chave,
         nome: p.nome,
+        descricao: p.descricao,
         preco: p.preco,
         imagem: p.img,
         tamanho: estado.tamanho,
         cor: cor,
+        corHex: p.cores[estado.cor].hex,
         qtd: estado.qtd
       });
     }
@@ -259,10 +326,24 @@
     aviso(agora ? 'Salvo nos favoritos' : 'Removido dos favoritos');
   });
 
-  // ===== GUIA DE MEDIDAS =====
+  // ===== GUIA DE MEDIDAS (tabela do tipo da peça, só com os tamanhos dela) =====
   var guia = document.getElementById('guia');
   var abrirGuia = document.getElementById('abrir-guia');
-  if (abrirGuia) abrirGuia.addEventListener('click', function () { guia.showModal(); });
+  if (abrirGuia) abrirGuia.addEventListener('click', function () {
+    var tab = TABELAS[p.tabela] || TABELAS.roupa;
+
+    var cabecalho = '<tr><th>' + (p.tabela === 'calcado' ? 'Numeração' : 'Tamanho') + '</th>' +
+      tab.colunas.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+
+    var linhas = p.tamanhos.filter(function (t) { return tab.linhas[t]; }).map(function (t) {
+      return '<tr><td>' + t + '</td>' +
+        tab.linhas[t].map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr>';
+    }).join('');
+
+    document.getElementById('guia-cabecalho').innerHTML = cabecalho;
+    document.getElementById('guia-corpo').innerHTML = linhas;
+    guia.showModal();
+  });
   document.getElementById('guia-fechar').addEventListener('click', function () { guia.close(); });
   guia.addEventListener('click', function (e) { if (e.target === guia) guia.close(); });
 })();

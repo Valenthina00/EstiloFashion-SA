@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styleitens.css">
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
@@ -31,10 +32,10 @@
       <a href="indexlogin.html" aria-label="Minha conta">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
       </a>
-       <a href="carrinho.html" aria-label="Sacola">
-                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                <span class="contador" id="contador" hidden>0</span>
-            </a>
+      <a href="carrinho.html" aria-label="Sacola">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="contador" id="contador" hidden>0</span>
+      </a>
     </div>
   </div>
 </header>
@@ -48,13 +49,8 @@
   <p>Medidas do corpo em centímetros.</p>
   <div class="guia-tabela">
     <table>
-      <thead><tr><th>Tamanho</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr></thead>
-      <tbody>
-        <tr><td>PP</td><td>80–84</td><td>62–66</td><td>88–92</td></tr>
-        <tr><td>P</td><td>85–89</td><td>67–71</td><td>93–97</td></tr>
-        <tr><td>M</td><td>90–94</td><td>72–76</td><td>98–102</td></tr>
-        <tr><td>G</td><td>95–99</td><td>77–81</td><td>103–107</td></tr>
-      </tbody>
+      <thead id="guia-cabecalho"></thead>
+      <tbody id="guia-corpo"></tbody>
     </table>
   </div>
   <button type="button" class="guia-fechar" id="guia-fechar">Fechar</button>
@@ -83,5 +79,6 @@
 </footer>
 
 <script src="itens.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

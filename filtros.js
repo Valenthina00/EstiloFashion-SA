@@ -1,5 +1,3 @@
-
-
 (function () {
   const grade = document.querySelector('.grade-produtos');
   const busca = document.getElementById('buscar-produto');
@@ -119,7 +117,7 @@
         if (categoria === 'vestidos') return;
         location.href = 'indexprodutos.html' + (categoria === 'todos' ? '' : '#' + categoria);
       } else if (categoria === 'vestidos') {
-        location.href = 'abafilros.html';
+        location.href = 'abafiltros.html';
       } else {
         categoriaAtiva = categoria;
         marcarBotaoAtivo();

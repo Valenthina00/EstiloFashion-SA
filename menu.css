@@ -1,0 +1,146 @@
+/* ===== MENU HAMBÚRGUER (Ofertas / Pedidos) ===== */
+.mn-wrap {
+    position: relative;
+    z-index: 1000;
+    flex-shrink: 0;
+  }
+  
+  /* quando o logo é o .titulo, o botão fica ao lado do texto */
+  .titulo.mn-com-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  /* quando o logo é um link (.cab-logo), o botão e o logo ficam em grupo */
+  .mn-grupo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  /* se a página não tiver logo conhecido, o botão fica no canto */
+  .mn-flutuante {
+    position: absolute;
+    left: 16px;
+    top: 52px;
+  }
+  
+  .mn-botao {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #efe9e0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .mn-botao:hover,
+  .mn-botao[aria-expanded="true"] { background: #e8dfd0; }
+  
+  .mn-botao svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #2b2d2a;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  
+  /* painel */
+  .mn-painel {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 14px 10px;
+    background: #fbf9f5;
+    border: 1px solid #e5e1da;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(43, 45, 42, 0.12);
+    text-align: left;
+  }
+  
+  .mn-painel[hidden] { display: none; }
+  
+  /* setinha apontando para o botão */
+  .mn-painel::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 18px;
+    width: 12px;
+    height: 12px;
+    background: #fbf9f5;
+    border-left: 1px solid #e5e1da;
+    border-top: 1px solid #e5e1da;
+    transform: rotate(45deg);
+  }
+  
+  .mn-secao + .mn-secao { margin-top: 8px; }
+  
+  .mn-secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 4px;
+    padding: 6px 8px 8px;
+    border-bottom: 1px solid #e5e1da;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #2b2d2a;
+  }
+  
+  .mn-secao-titulo svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #2b2d2a;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  
+  .mn-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 8px;
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    color: #2b2d2a;
+    transition: background 0.2s;
+  }
+  
+  .mn-item:hover { background: #efe9e0; }
+  
+  .mn-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #2b2d2a;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  
+  .mn-item .mn-seta {
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    stroke: #8f8d87;
+  }
