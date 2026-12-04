@@ -38,7 +38,7 @@
       <a href="carrinho.html" aria-label="Sacola">
         <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="contador" id="contador" hidden>0</span>
-    </a>
+      </a>
     </div>
   </div>
 </header>
@@ -88,7 +88,7 @@
   <div>
     <h3>Atendimento</h3>
     <p>Segunda a sexta, 9h às 18h</p>
-    <p>lojafeminia@estilofashion.com.br</p>
+    <p>lojafeminina@estilofashion.com.br</p>
   </div>
 
   <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
@@ -96,9 +96,39 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-    <script src="scriptcarrinho.js"></script>
-    <script src="carrinho-global.js"></script>
-    <script src="filtros.js"></script>
-    <script src="abrir-produto.js"></script>
+<script src="scriptcarrinho.js"></script>
+<script src="carrinho-global.js"></script>
+<script src="filtros.js"></script>
+<script src="abrir-produto.js"></script>
+
+<script>
+  // Botão "Finalizar compra":
+  // - logada: vai direto para a finalização
+  // - não logada: guarda o destino e vai para o login (onde pode criar conta)
+  (function () {
+    var antigo = document.getElementById('finalizar');
+    if (!antigo) return;
+
+    // troca o botão por uma cópia limpa, para não disputar com outro código que já exista nele
+    var botao = antigo.cloneNode(true);
+    antigo.parentNode.replaceChild(botao, antigo);
+
+    botao.addEventListener('click', function () {
+      var logada = false;
+      try {
+        var sessao = JSON.parse(localStorage.getItem('sessaoEstilo'));
+        logada = !!(sessao && sessao.email);
+      } catch (e) {}
+
+      if (logada) {
+        location.href = 'indexfinalizar.html';
+        return;
+      }
+
+      try { sessionStorage.setItem('voltarEstilo', 'indexfinalizar.html'); } catch (e) {}
+      location.href = 'indexlogin.html';
+    });
+  })();
+</script>
 </body>
 </html>
