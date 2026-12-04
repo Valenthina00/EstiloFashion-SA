@@ -147,7 +147,7 @@ function render() {
   if (el("resumo-total")) el("resumo-total").textContent = brl(total);
 }
 
-// produtos de teste (só aparecem se existir <div id="grade"> no HTML)
+
 function renderTeste() {
   const grade = el("grade");
   if (!grade) return;

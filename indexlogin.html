@@ -25,10 +25,11 @@
             <a href="indexlogin.html" aria-label="Minha conta" aria-current="page">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
             </a>
-            
+
             <a href="carrinho.html" aria-label="Sacola">
-              <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-              <span class="contador" id="contador" hidden>0</span>
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                <span class="contador" id="contador" hidden>0</span>
+            </a>
         </nav>
     </div>
 
@@ -189,6 +190,19 @@
     try { localStorage.removeItem('sessaoEstilo'); } catch (erro) {}
   }
 
+  /* ---------- depois de logar: volta para a finalização, se veio de lá ---------- */
+  function irParaVoltar() {
+    let destino = null;
+    try { destino = sessionStorage.getItem('voltarEstilo'); } catch (erro) {}
+
+    if (destino && /^[\w-]+\.html$/.test(destino)) {
+      try { sessionStorage.removeItem('voltarEstilo'); } catch (erro) {}
+      location.href = destino;
+      return true;
+    }
+    return false;
+  }
+
   /* ---------- troca entre as duas telas ---------- */
   function mostrarLogada(sessao) {
     const primeiroNome = (sessao.nome || '').trim().split(/\s+/)[0] || 'cliente';
@@ -271,8 +285,9 @@
       return;
     }
 
-    // login correto: guarda a sessão e já mostra a conta logada
+    // login correto: guarda a sessão e volta para a finalização (se veio de lá)
     salvarSessao(conta);
+    if (irParaVoltar()) return;
     mostrarLogada(conta);
   });
 
@@ -284,7 +299,7 @@
   /* ---------- ao abrir a página: se já está logada, mostra a conta ---------- */
   const sessaoAtual = lerSessao();
   if (sessaoAtual && sessaoAtual.email) {
-    mostrarLogada(sessaoAtual);
+    if (!irParaVoltar()) mostrarLogada(sessaoAtual);
   }
 </script>
 <script src="scriptcarrinho.js"></script>
