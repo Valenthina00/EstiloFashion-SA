@@ -62,6 +62,7 @@
 
   // ===== DADOS DOS PRODUTOS (edite à vontade) =====
   // tabela: qual tabela de medidas o guia usa (roupa, vestido, casaco, calca, calcado)
+  // os descontos ficam em promo-preco.js
   var CATALOGO = {
     'blusa-serena': {
       nome: 'Blusa Serena', preco: 129.90, categoria: 'Blusas',
@@ -169,6 +170,16 @@
 
   document.title = p.nome + ' | Estilo Fashion';
 
+  // NOVO: preço com desconto, se o produto estiver em promoção (lista em promo-preco.js)
+  var pct = typeof promoDe === 'function' ? promoDe(id) : 0;
+  var precoFinal = typeof precoComPromo === 'function' ? precoComPromo(p.preco, id) : p.preco;
+
+  var precoHTML = pct
+    ? '<s class="preco-antigo">' + dinheiro(p.preco) + '</s>' +
+      '<span class="preco-promo">' + dinheiro(precoFinal) + '</span>' +
+      '<span class="selo-promo">-' + pct + '%</span>'
+    : dinheiro(p.preco);
+
   var estado = { tamanho: p.tamanhos[0], cor: 0, qtd: 1 };
   var salvo = lerLS(CHAVE_FAVORITOS).indexOf(id) !== -1;
 
@@ -188,7 +199,7 @@
     '<div class="detalhe-info">' +
       '<p class="detalhe-categoria">' + p.categoria + '</p>' +
       '<h1 class="detalhe-nome">' + p.nome + '</h1>' +
-      '<p class="detalhe-preco">' + dinheiro(p.preco) + '</p>' +
+      '<p class="detalhe-preco">' + precoHTML + '</p>' +
       '<p class="detalhe-descricao">' + p.descricao + '</p>' +
 
       '<div class="bloco">' +
@@ -286,13 +297,19 @@
       // completa itens antigos que foram salvos sem descrição ou cor
       existente.descricao = p.descricao;
       existente.corHex = p.cores[estado.cor].hex;
+      // NOVO: garante o preço promocional também em itens já existentes
+      existente.preco = precoFinal;
+      existente.precoOriginal = p.preco;
+      existente.desconto = pct;
     } else {
       carrinho.push({
         id: id,
         chave: chave,
         nome: p.nome,
         descricao: p.descricao,
-        preco: p.preco,
+        preco: precoFinal,          // NOVO: preço com desconto (o carrinho usa este)
+        precoOriginal: p.preco,     // NOVO: preço sem desconto
+        desconto: pct,              // NOVO: % de desconto (0 = sem promoção)
         imagem: p.img,
         tamanho: estado.tamanho,
         cor: cor,

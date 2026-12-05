@@ -190,7 +190,11 @@ if (el("limpar")) el("limpar").addEventListener("click", esvaziar);
 
 if (el("finalizar")) {
   el("finalizar").addEventListener("click", () => {
-    avisar("Finalização ainda não conectada.");
+    if (itens.length === 0) {
+      avisar("Seu carrinho está vazio.");
+      return;
+    }
+    window.location.href = "indexfinalizar.html";
   });
 }
 

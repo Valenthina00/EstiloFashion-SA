@@ -10,43 +10,16 @@
 <link rel="stylesheet" href="stylecarrinho.css">
 <link rel="stylesheet" href="menu.css">
 </head>
+<link rel="stylesheet" href="pagamento-cartao.css">
 <body>
 
 <!-- ================= HEADER (igual ao de produtos) ================= -->
 <header class="header">
     <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
 
-<<<<<<< HEAD
     <div class="titulo">
         <h1>Estilo Fashion</h1>
         <h4>vista a sua essência</h4>
-=======
-<!-- Cabeçalho -->
-<header>
-  <div class="cabecalho">
-    <a href="carrinho.html" class="logo" aria-label="Estilo Fashion, página inicial">
-      <strong>Estilo Fashion</strong>
-      <small>Vista sua essência</small>
-    </a>
-
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="indexinicio.html">Início</a></li>
-        <li><a href="indexprodutos.html">Produtos</a></li>
-        <li><a href="indexsobrenos.html">Sobre nós</a></li>
-        <li><a href="indexcontato.html">Contato</a></li>
-      </ul>
-    </nav>
-
-    <div class="acoes">
-      <a href="indexlogin.html" aria-label="Minha conta">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-      </a>
-      <a href="carrinho.html" aria-label="Sacola">
-        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="contador" id="contador" hidden>0</span>
-      </a>
->>>>>>> 19d3fd84916bf4b4a798e09745563a7f29bece3d
     </div>
 
     <fieldset class="menu">
@@ -54,6 +27,7 @@
             <ul>
                 <li><a href="indexinicio.html">Início</a></li>
                 <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="promoções.html"></a>Promoções</li>
                 <li><a href="indexsobrenos.html">Sobre Nós</a></li>
                 <li><a href="indexcontato.html">Contato</a></li>
             </ul>
@@ -113,19 +87,11 @@
         <a href="indexcontato.html">Contato</a>
     </div>
 
-<<<<<<< HEAD
     <div>
         <h3>Atendimento</h3>
         <p>Segunda a sexta, 9h às 18h</p>
         <p>lojafemenina@estilofashion.com.br</p>
     </div>
-=======
-  <div>
-    <h3>Atendimento</h3>
-    <p>Segunda a sexta, 9h às 18h</p>
-    <p>lojafeminina@estilofashion.com.br</p>
-  </div>
->>>>>>> 19d3fd84916bf4b4a798e09745563a7f29bece3d
 
     <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
 </footer>
@@ -134,41 +100,7 @@
 
 <script src="scriptcarrinho.js"></script>
 <script src="carrinho-global.js"></script>
-<script src="filtros.js"></script>
-<script src="abrir-produto.js"></script>
-<<<<<<< HEAD
+<script src="pagamento-cartao.js"></script>
 <script src="menu.js"></script>
-=======
-
-<script>
-  // Botão "Finalizar compra":
-  // - logada: vai direto para a finalização
-  // - não logada: guarda o destino e vai para o login (onde pode criar conta)
-  (function () {
-    var antigo = document.getElementById('finalizar');
-    if (!antigo) return;
-
-    // troca o botão por uma cópia limpa, para não disputar com outro código que já exista nele
-    var botao = antigo.cloneNode(true);
-    antigo.parentNode.replaceChild(botao, antigo);
-
-    botao.addEventListener('click', function () {
-      var logada = false;
-      try {
-        var sessao = JSON.parse(localStorage.getItem('sessaoEstilo'));
-        logada = !!(sessao && sessao.email);
-      } catch (e) {}
-
-      if (logada) {
-        location.href = 'indexfinalizar.html';
-        return;
-      }
-
-      try { sessionStorage.setItem('voltarEstilo', 'indexfinalizar.html'); } catch (e) {}
-      location.href = 'indexlogin.html';
-    });
-  })();
-</script>
->>>>>>> 19d3fd84916bf4b4a798e09745563a7f29bece3d
 </body>
 </html>

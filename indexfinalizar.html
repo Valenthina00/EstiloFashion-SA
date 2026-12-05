@@ -9,35 +9,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styleitens.css">
 <link rel="stylesheet" href="stylefinalizar.css">
+<link rel="stylesheet" href="menu.css">
 </head>
+<link rel="stylesheet" href="pagamento-cartao.css">
+<link rel="stylesheet" href="pagamento-pix.css">
 <body>
 
-<p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+<!-- ================= HEADER (igual ao de produtos) ================= -->
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
 
-<header class="cabecalho">
-  <div class="cab-inner">
-    <a class="cab-logo" href="indexinicio.html" aria-label="Estilo Fashion, página inicial">
-      <span class="cab-logo-nome">Estilo Fashion</span>
-      <span class="cab-logo-frase">vista a sua essência</span>
-    </a>
-
-    <nav class="cab-menu" aria-label="Menu principal">
-      <a href="indexinicio.html">Início</a>
-      <a href="indexprodutos.html">Produtos</a>
-      <a href="indexsobrenos.html">Sobre nós</a>
-      <a href="indexcontato.html">Contato</a>
-    </nav>
-
-    <div class="cab-icones">
-      <a href="indexlogin.html" aria-label="Minha conta">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-      </a>
-      <a href="carrinho.html" aria-label="Sacola">
-        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="contador" id="contador" hidden>0</span>
-      </a>
+    <div class="titulo">
+        <h1>Estilo Fashion</h1>
+        <h4>vista a sua essência</h4>
     </div>
-  </div>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="promocoes.html"></a>Promoções</li>
+                <li><a href="indexsobrenos.html">Sobre Nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+
+    <nav class="icones">
+        <a href="indexlogin.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
 </header>
 
 <main class="finalizar">
@@ -147,5 +154,10 @@
 <script src="finalizar.js"></script>
 <script src="scriptcarrinho.js"></script>
 <script src="carrinho-global.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="pagamento-pix.js"></script>
+<script src="scriptfinalizar.js"></script> <!-- o nome do seu arquivo da finalização -->
+<script src="pagamento-cartao.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

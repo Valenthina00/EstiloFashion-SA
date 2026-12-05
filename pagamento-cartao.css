@@ -1,0 +1,145 @@
+.pc-fundo{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(43,45,40,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    overflow-y:auto;
+  }
+  .pc-fundo.aberto{display:flex}
+  .pc-janela{
+    position:relative;
+    width:100%;
+    max-width:460px;
+    background:#faf8f4;
+    color:#2b2724;
+    border-radius:28px;
+    padding:28px 26px 26px;
+    font-family:'Manrope',sans-serif;
+    box-shadow:0 24px 60px rgba(0,0,0,.25);
+    margin:auto;
+  }
+  .pc-janela *{box-sizing:border-box}
+  .pc-fechar{
+    position:absolute;
+    top:14px;
+    right:16px;
+    width:34px;
+    height:34px;
+    border:0;
+    border-radius:50%;
+    background:#ede4d9;
+    color:#2b2724;
+    font-size:18px;
+    cursor:pointer;
+  }
+  .pc-janela h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:30px;
+    margin:0 0 4px;
+  }
+  .pc-sub{margin:0 0 18px;font-size:13px;color:#7d746c}
+  
+  /* cartão de prévia */
+  .pc-previa{
+    background:linear-gradient(135deg,#2b2d28,#4a4c45);
+    color:#fff;
+    border-radius:20px;
+    padding:20px 22px;
+    height:170px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .pc-previa-topo{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+  .pc-previa-num{font-size:20px;letter-spacing:3px;font-variant-numeric:tabular-nums}
+  .pc-previa-base{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .pc-previa-base span:first-child{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  
+  /* crédito / débito */
+  .pc-tipos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .pc-tipo{
+    padding:11px;
+    border:1px solid #e6ded4;
+    border-radius:999px;
+    background:transparent;
+    font:500 14px 'Manrope',sans-serif;
+    color:#2b2724;
+    cursor:pointer;
+  }
+  .pc-tipo.ativo{background:#2b2d28;border-color:#2b2d28;color:#fff}
+  
+  /* campos */
+  .pc-campo{margin-bottom:14px}
+  .pc-campo label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;letter-spacing:.3px}
+  .pc-campo input,.pc-campo select{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #e6ded4;
+    border-radius:14px;
+    background:#fff;
+    font:400 15px 'Manrope',sans-serif;
+    color:#2b2724;
+    outline:none;
+  }
+  .pc-campo input:focus,.pc-campo select:focus{border-color:#2b2d28}
+  .pc-campo.erro input,.pc-campo.erro select{border-color:#b3261e}
+  .pc-msg{display:none;font-size:12px;color:#b3261e;margin-top:5px}
+  .pc-campo.erro .pc-msg{display:block}
+  .pc-linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  
+  .pc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e6ded4;padding-top:14px;margin:6px 0 16px}
+  .pc-total span:first-child{font-size:14px;color:#7d746c}
+  .pc-total strong{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500}
+  
+  .pc-pagar{
+    width:100%;
+    padding:16px;
+    border:0;
+    border-radius:999px;
+    background:#2b2d28;
+    color:#fff;
+    font:600 15px 'Manrope',sans-serif;
+    cursor:pointer;
+  }
+  .pc-pagar:disabled{opacity:.6;cursor:wait}
+  .pc-seguro{text-align:center;font-size:12px;color:#7d746c;margin:12px 0 0}
+  
+  /* sucesso */
+  .pc-ok{text-align:center;padding:18px 0 4px}
+  .pc-ok-icone{
+    width:64px;height:64px;border-radius:50%;
+    background:#ede4d9;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+    font-size:30px;
+  }
+  .pc-ok p{color:#7d746c;margin:6px 0 20px;font-size:14px}
+  
+  @media(max-width:480px){
+    .pc-janela{padding:24px 18px 20px;border-radius:22px}
+    .pc-previa{height:150px}
+  }
+
+  /* parcelas visíveis */
+.pc-parcelas{display:grid;gap:8px}
+.pc-parcela{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border:1px solid #e6ded4;
+  border-radius:14px;
+  background:#fff;
+  cursor:pointer;
+  font-size:14px;
+}
+.pc-parcela input{accent-color:#2b2d28;margin:0}
+.pc-parcela span{flex:1}
+.pc-parcela em{font-style:normal;color:#7d746c;font-size:12px}
+.pc-parcela:has(input:checked){border-color:#2b2d28;box-shadow:0 0 0 1px #2b2d28}

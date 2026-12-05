@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promoções | Estilo Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylepromocoes.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="titulo">
+        <h1>Estilo Fashion</h1>
+        <h4>vista a sua essência</h4>
+    </div>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="promocoes.html" aria-current="page">Promoções</a></li>
+                <li><a href="indexsobrenos.html">Sobre Nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+
+    <nav class="icones">
+        <a href="indexlogin.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ================= TOPO DA PÁGINA ================= -->
+    <section class="promo-topo">
+        <div>
+            <h5>OFERTAS DA ESTAÇÃO</h5>
+            <h1>Até 40% off</h1>
+            <p>Peças selecionadas com desconto por tempo limitado. Aproveite antes que acabem.</p>
+        </div>
+
+        <span class="ofertas-tempo">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="ofertas-tempo">Termina em breve</span>
+        </span>
+    </section>
+
+    <!-- ================= PRODUTOS EM OFERTA ================= -->
+    <section class="grade-ofertas">
+
+        <article class="oferta">
+            <a class="oferta-foto" href="indexitens.html?id=conjunto-horizonte&promo=30">
+                <span class="oferta-desconto">-30%</span>
+                <img src="https://secretocloset.com.br/cdn/shop/files/41_1f898c8a-1b8b-4370-9b6c-6dac929ad006.png?v=1793145317&width=1200" alt="Conjunto Horizonte">
+            </a>
+            <div class="oferta-info">
+                <div>
+                    <h3>Conjunto Horizonte</h3>
+                    <p class="oferta-precos"><s>R$ 329,90</s><strong>R$ 230,93</strong></p>
+                </div>
+                <a class="oferta-carrinho" href="indexitens.html?id=conjunto-horizonte&promo=30" aria-label="Escolher tamanho e cor: Conjunto Horizonte">
+                    <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </a>
+            </div>
+        </article>
+
+        <article class="oferta">
+            <a class="oferta-foto" href="indexitens.html?id=blusa-serena&promo=20">
+                <span class="oferta-desconto">-20%</span>
+                <img src="https://s.uniquechic.com.br/product/2026/09/tbl67-e50-10-2000x3000-1809192909.jpg?format=webp" alt="Blusa Serena">
+            </a>
+            <div class="oferta-info">
+                <div>
+                    <h3>Blusa Serena</h3>
+                    <p class="oferta-precos"><s>R$ 129,90</s><strong>R$ 103,92</strong></p>
+                </div>
+                <a class="oferta-carrinho" href="indexitens.html?id=blusa-serena&promo=20" aria-label="Escolher tamanho e cor: Blusa Serena">
+                    <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </a>
+            </div>
+        </article>
+
+        <article class="oferta">
+            <a class="oferta-foto" href="indexitens.html?id=calca-alba&promo=25">
+                <span class="oferta-desconto">-25%</span>
+                <img src="https://static.stealthelook.com.br/wp-content/uploads/2025/03/modelos-de-calca-jeans-tendencia-pantalona-20250311134100.jpg" alt="Calça Alba">
+            </a>
+            <div class="oferta-info">
+                <div>
+                    <h3>Calça Alba</h3>
+                    <p class="oferta-precos"><s>R$ 199,90</s><strong>R$ 149,93</strong></p>
+                </div>
+                <a class="oferta-carrinho" href="indexitens.html?id=calca-alba&promo=25" aria-label="Escolher tamanho e cor: Calça Alba">
+                    <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </a>
+            </div>
+        </article>
+
+        <article class="oferta">
+            <a class="oferta-foto" href="indexitens.html?id=vestido-lumiere&promo=40">
+                <span class="oferta-desconto">-40%</span>
+                <img src="https://images.tcdn.com.br/img/img_prod/690699/vestido_eloisa_um_modelo_elegante_midi_confeccionado_com_tecido_de_toque_seda_e_as_mangas_no_musseli_13655_1_c4316576951d33e872fb9879be362c3d.jpg" alt="Vestido Lumiére">
+            </a>
+            <div class="oferta-info">
+                <div>
+                    <h3>Vestido Lumiére</h3>
+                    <p class="oferta-precos"><s>R$ 239,90</s><strong>R$ 143,94</strong></p>
+                </div>
+                <a class="oferta-carrinho" href="indexitens.html?id=vestido-lumiere&promo=40" aria-label="Escolher tamanho e cor: Vestido Lumiére">
+                    <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </a>
+            </div>
+        </article>
+
+    </section>
+
+    <p class="ofertas-nota">Frete grátis acima de R$ 299 · 5% off no Pix</p>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="indexprodutos.html">Todos os produtos</a>
+        <a href="promocoes.html">Promoções</a>
+        <a href="indexsobrenos.html">Sobre nós</a>
+        <a href="indexcontato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafemenina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script src="carrinho-global.js"></script>
+<script src="ofertas.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
