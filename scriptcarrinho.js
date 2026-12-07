@@ -194,7 +194,7 @@ if (el("finalizar")) {
       avisar("Seu carrinho está vazio.");
       return;
     }
-    window.location.href = "indexfinalizar.html";
+    window.location.href = "finalizar.html";
   });
 }
 

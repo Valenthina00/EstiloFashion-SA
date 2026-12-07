@@ -15,7 +15,7 @@ if (formNewsletter) {
 
 // ===== LINKS PARA A PÁGINA DO PRODUTO =====
 // coloque aqui o nome do HTML da página do produto (a que tem id="detalhe")
-const PAGINA_PRODUTO = 'indexitens.html';
+const PAGINA_PRODUTO = 'itens.html';
 
 // "Calça Alba" -> "calca-alba" (igual aos ids do itens.js)
 function slug(texto) {

@@ -10,14 +10,14 @@
     { titulo: 'Ofertas', icone: 'etiqueta', itens: [
       { texto: 'Promoções',     icone: 'promocao', href: 'promocoes.html' },
       { texto: 'Mais Vendidos', icone: 'estrela',  href: 'maisvendidos.html' },
-      { texto: 'Frete Grátis',  icone: 'presente', href: 'indexprodutos.html' }
+      { texto: 'Frete Grátis',  icone: 'presente', href: 'produtos.html' }
     ]},
     { titulo: 'Pedidos', icone: 'sacola', itens: [
-      { texto: 'Meus Pedidos',        icone: 'pedidos', href: 'indexlogin.html' },
-      { texto: 'Meus Favoritos',      icone: 'coracao', href: 'indexlogin.html' },
-      { texto: 'Endereços',           icone: 'local',   href: 'indexlogin.html' },
-      { texto: 'Suporte',             icone: 'suporte', href: 'indexcontato.html' },
-      { texto: 'Trocas e Devoluções', icone: 'trocas',  href: 'indexcontato.html' }
+      { texto: 'Meus Pedidos',        icone: 'pedidos', href: 'login.html' },
+      { texto: 'Meus Favoritos',      icone: 'coracao', href: 'login.html' },
+      { texto: 'Endereços',           icone: 'local',   href: 'login.html' },
+      { texto: 'Suporte',             icone: 'suporte', href: 'contato.html' },
+      { texto: 'Trocas e Devoluções', icone: 'trocas',  href: 'contato.html' }
     ]}
   ];
 

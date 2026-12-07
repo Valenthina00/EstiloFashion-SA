@@ -115,7 +115,7 @@
 
       if (ehAbaVestidos) {
         if (categoria === 'vestidos') return;
-        location.href = 'indexprodutos.html' + (categoria === 'todos' ? '' : '#' + categoria);
+        location.href = 'produtos.html' + (categoria === 'todos' ? '' : '#' + categoria);
       } else if (categoria === 'vestidos') {
         location.href = 'abafiltros.html';
       } else {

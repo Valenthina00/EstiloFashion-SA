@@ -63,6 +63,6 @@ if (form) {
 
     // login correto
     limparErro();
-    window.location.href = 'indexinicio.html';
+    window.location.href = 'inicio.html';
   });
 }

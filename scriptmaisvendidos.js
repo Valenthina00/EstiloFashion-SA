@@ -40,7 +40,7 @@ const maisVendidos = [
   
     document.getElementById("mv-grade").innerHTML = lista.map((p, i) => {
       const pct = pctDe(p.id);
-      return `<a class="mv-card" href="indexitens.html?id=${p.id}">
+      return `<a class="mv-card" href="itens.html?id=${p.id}">
         <div class="mv-foto">
           <img src="${p.foto}" alt="${p.nome}" loading="lazy">
           <span class="mv-rank">#${i + 1} mais vendido</span>

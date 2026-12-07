@@ -4,8 +4,8 @@
   var CHAVE_SESSAO    = 'sessaoEstilo';
   var CHAVE_CONTAS    = 'contasEstilo';
   var CHAVE_ENDERECOS = 'enderecosEstilo';
-  var PAGINA_LOGIN    = 'indexlogin.html';
-  var PAGINA_ATUAL    = 'indexfinalizar.html';
+  var PAGINA_LOGIN    = 'login.html';
+  var PAGINA_ATUAL    = 'finalizar.html';
   var FRETE_GRATIS_ACIMA = 299;
   var DESCONTO_PIX = 0.05;
 
