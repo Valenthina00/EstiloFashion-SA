@@ -164,7 +164,7 @@
   atualizarContador();
 
   if (!p) {
-    caixa.innerHTML = '<p class="nao-encontrado">Produto não encontrado. <a href="indexprodutos.html">Ver todos os produtos</a></p>';
+    caixa.innerHTML = '<p class="nao-encontrado">Produto não encontrado. <a href="produtos.html">Ver todos os produtos</a></p>';
     return;
   }
 

@@ -44,7 +44,7 @@
     }
   
     // ===== CARDS DAS PÁGINAS DE PRODUTOS E INÍCIO =====
-    // acha cada link para indexitens.html?id=..., e se o produto está em promoção,
+    // acha cada link para itens.html?id=..., e se o produto está em promoção,
     // troca o primeiro "R$ 0,00" do card por: preço antigo riscado + preço novo
     function idDoLink(a) {
       try {
@@ -55,7 +55,7 @@
     }
   
     function aplicarNosCards() {
-      var links = document.querySelectorAll('a[href*="indexitens.html"]');
+      var links = document.querySelectorAll('a[href*="itens.html"]');
   
       Array.prototype.forEach.call(links, function (a) {
         var id = idDoLink(a);

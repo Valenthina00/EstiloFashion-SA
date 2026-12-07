@@ -24,7 +24,7 @@
     const card = botao.closest(".produto");
     if (!card) return;
 
-    const link = card.querySelector('a[href*="indexitens.html"]');
+    const link = card.querySelector('a[href*="itens.html"]');
     if (link) window.location.href = link.getAttribute("href");
   });
 
