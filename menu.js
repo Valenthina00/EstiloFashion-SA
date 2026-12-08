@@ -16,7 +16,7 @@
       { texto: 'Meus Pedidos',        icone: 'pedidos', href: 'pedidos.html' },
       { texto: 'Meus Favoritos',      icone: 'coracao', href: 'favoritos.html' },
       { texto: 'Endereços',           icone: 'local',   href: 'enderecos.html' },
-      { texto: 'Suporte',             icone: 'suporte', href: 'contato.html' },
+      { texto: 'Suporte',             icone: 'suporte', href: 'suporte.html' },
       { texto: 'Trocas e Devoluções', icone: 'trocas',  href: 'contato.html' }
     ]}
   ];

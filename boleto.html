@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boleto | Estilo Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pagamento-boleto.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="titulo">
+        <h1>Estilo Fashion</h1>
+        <h4>vista a sua essência</h4>
+    </div>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="inicio.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="sobrenos.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+
+    <nav class="icones">
+        <a href="login.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+</header>
+
+<main class="pagina-boleto">
+
+    <!-- sem pedido -->
+    <section id="sem-pedido" class="b-vazio" hidden>
+        <h1>Nenhum boleto por aqui</h1>
+        <p>Escolha Boleto bancário ao finalizar uma compra para gerar o seu.</p>
+        <a href="produtos.html" class="b-botao">Ver produtos</a>
+    </section>
+
+    <!-- boleto -->
+    <section id="com-pedido" hidden>
+        <p class="b-pedido">Pedido <span id="b-num"></span></p>
+        <h1 class="b-titulo" id="b-titulo">Pague seu boleto</h1>
+        <p class="b-sub" id="b-sub"></p>
+
+        <div class="b-grade">
+            <div class="b-esq">
+                <div class="b-card" id="b-card"></div>
+
+                <div class="b-card">
+                    <h2>Como pagar</h2>
+                    <ol class="b-passos">
+                        <li>Abra o app do seu banco e escolha pagar com código de barras.</li>
+                        <li>Escaneie o código acima ou cole a linha digitável.</li>
+                        <li>Confira o valor e confirme o pagamento.</li>
+                        <li>A compensação leva até 2 dias úteis. Avisamos assim que for confirmada.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <aside class="b-card b-resumo">
+                <h2>Resumo do pedido</h2>
+                <div id="b-itens"></div>
+
+                <div class="b-linha"><span>Subtotal</span><span id="b-subtotal"></span></div>
+                <div class="b-linha"><span>Frete</span><span id="b-frete"></span></div>
+                <div class="b-linha b-total"><span>Total</span><span id="b-total"></span></div>
+
+                <div class="b-entrega">
+                    <h3>Entrega</h3>
+                    <p id="b-endereco"></p>
+                    <p class="b-mudo" id="b-envio"></p>
+                </div>
+
+                <a href="produtos.html" class="b-botao b-botao-claro">Continuar comprando</a>
+            </aside>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="sobrenos.html">Sobre nós</a>
+        <a href="contato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafemenina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="pagamento-boleto.js"></script>
+<script src="finalizar.js"></script>
+<script src="scriptcarrinho.js"></script>
+<script src="carrinho-global.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
