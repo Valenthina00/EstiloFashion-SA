@@ -1,0 +1,157 @@
+(function () {
+    console.log("favoritos-coracao.js carregado"); // se isto não aparecer no Console (F12), o arquivo não está sendo carregado
+  
+    var CHAVE = "favoritos";
+  
+    /* ---------- guardar só os ids ---------- */
+    function ler() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHAVE));
+        if (!Array.isArray(v)) return [];
+        return v.map(function (x) { return typeof x === "string" ? x : x && x.id; }).filter(Boolean);
+      } catch (e) { return []; }
+    }
+  
+    function salvar(lista) {
+      try {
+        localStorage.setItem(CHAVE, JSON.stringify(lista));
+        return true;
+      } catch (e) {
+        console.warn("Não foi possível salvar os favoritos:", e);
+        return false;
+      }
+    }
+  
+    function tem(id) { return ler().indexOf(id) >= 0; }
+  
+    function alternar(id) {
+      var lista = ler();
+      var i = lista.indexOf(id);
+      if (i >= 0) lista.splice(i, 1); else lista.push(id);
+      salvar(lista);
+      console.log("favoritos agora:", ler());
+      return i < 0; // true = ficou favorito
+    }
+  
+    /* ---------- estilo do coração ---------- */
+    var estilo = document.createElement("style");
+    estilo.textContent =
+      ".btn-favorito{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;" +
+      "background:#faf8f4;display:flex;align-items:center;justify-content:center;cursor:pointer}" +
+      ".btn-favorito svg{width:20px;height:20px;fill:none;stroke:#2b2d28;stroke-width:1.5;pointer-events:none}" +
+      ".btn-favorito.ativo svg{fill:#2b2d28}";
+    document.head.appendChild(estilo);
+  
+    var CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg>';
+  
+    /* ---------- descobrir o id do produto ---------- */
+    function idDoLink(a) {
+      try {
+        return new URL(a.getAttribute("href"), location.href).searchParams.get("id");
+      } catch (e) { return null; }
+    }
+  
+    function idDoCard(card) {
+      var a = card.querySelector('a[href*="itens.html"]');
+      return a ? idDoLink(a) : null;
+    }
+  
+    function idDaPagina() {
+      return new URLSearchParams(location.search).get("id");
+    }
+  
+    /* ---------- 1) coração nos cards da página de produtos ---------- */
+    function pintarCoracao(b, id) {
+      var ativo = tem(id);
+      b.classList.toggle("ativo", ativo);
+      b.setAttribute("aria-pressed", ativo ? "true" : "false");
+      b.setAttribute("aria-label", ativo ? "Remover dos favoritos" : "Adicionar aos favoritos");
+    }
+  
+    function colocarCoracoes() {
+      document.querySelectorAll(".produto").forEach(function (card) {
+        if (card.querySelector(".btn-favorito")) return;
+        var id = idDoCard(card);
+        if (!id) return;
+        card.style.position = "relative";
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-favorito";
+        b.dataset.id = id;
+        b.innerHTML = CORACAO;
+        pintarCoracao(b, id);
+        card.appendChild(b);
+      });
+    }
+  
+    /* ---------- 2) botão "Adicionar aos favoritos" que já existe (página do produto) ---------- */
+    function ehBotaoFavorito(el) {
+      if (!el || el.classList.contains("btn-favorito")) return false;
+      var txt = (el.textContent || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.id || "") + " " + (el.className || "");
+      return /favorit/i.test(txt);
+    }
+  
+    function atualizarBotaoPagina(b) {
+      var id = idDaPagina();
+      if (!id) return;
+      var ativo = tem(id);
+      b.classList.toggle("ativo", ativo);
+      b.setAttribute("aria-pressed", ativo ? "true" : "false");
+      if (/adicionar aos favoritos|remover dos favoritos/i.test(b.textContent)) {
+        b.textContent = ativo ? "Remover dos favoritos" : "Adicionar aos favoritos";
+      }
+    }
+  
+    function iniciarBotoesDaPagina() {
+      if (!idDaPagina()) return;
+      document.querySelectorAll("button, a").forEach(function (el) {
+        if (ehBotaoFavorito(el) && !el.closest(".produto")) atualizarBotaoPagina(el);
+      });
+    }
+  
+    /* ---------- clique (captura: roda antes de qualquer outro código do site) ---------- */
+    window.addEventListener("click", function (e) {
+      var alvo = e.target.closest && e.target.closest("button, a");
+      if (!alvo) return;
+  
+      // coração do card
+      if (alvo.classList.contains("btn-favorito")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alternar(alvo.dataset.id);
+        pintarCoracao(alvo, alvo.dataset.id);
+        return;
+      }
+  
+      // botão "Adicionar aos favoritos" da página do produto
+      var id = idDaPagina();
+      if (id && ehBotaoFavorito(alvo) && !alvo.closest(".produto")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alternar(id);
+        atualizarBotaoPagina(alvo);
+      }
+    }, true);
+  
+    /* ---------- iniciar e acompanhar cards que aparecerem depois ---------- */
+    function iniciar() {
+      colocarCoracoes();
+      iniciarBotoesDaPagina();
+  
+      var agendado = false;
+      new MutationObserver(function () {
+        if (agendado) return;
+        agendado = true;
+        requestAnimationFrame(function () {
+          agendado = false;
+          colocarCoracoes();
+        });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciar);
+    } else {
+      iniciar();
+    }
+  })();

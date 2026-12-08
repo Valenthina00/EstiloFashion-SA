@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Favoritos | Estilo Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styleprodutos.css">
+    <link rel="stylesheet" href="stylefavoritos.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body data-pagina="favoritos">
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="topo-acoes">
+        <div class="titulo">
+            <h1>Estilo Fashion</h1>
+            <h4>vista a sua essência</h4>
+        </div>
+
+        <nav class="icones">
+
+        </nav>
+    </div>
+
+    <nav class="icones">
+        <a href="login.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="inicio.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="sobrenos.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+</header>
+
+<main class="fv">
+    <section class="fv-intro">
+        <p class="fv-eyebrow">Salvos para depois</p>
+        <h2>Meus Favoritos</h2>
+        <p class="fv-sub" id="fv-sub"></p>
+    </section>
+
+    <section class="fv-grade" id="fv-grade"></section>
+
+    <section class="fv-vazio" id="fv-vazio" hidden>
+        <div class="fv-circulo">♡</div>
+        <h3>Você ainda não tem favoritos</h3>
+        <p>Toque no coração das peças que você gostar e elas aparecem aqui.</p>
+        <a href="produtos.html" class="fv-botao">Ver produtos</a>
+    </section>
+</main>
+
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="sobrenos.html">Sobre nós</a>
+        <a href="contato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafemenina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script src="scriptcarrinho.js"></script>
+<script src="carrinho-global.js"></script>
+<script src="promo-preco.js"></script>
+<script src="scriptfavoritos.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -4,7 +4,6 @@
   var CHAVE_SESSAO    = 'sessaoEstilo';
   var CHAVE_CONTAS    = 'contasEstilo';
   var CHAVE_ENDERECOS = 'enderecosEstilo';
-  var CHAVE_PEDIDO_BOLETO = 'pedidoBoletoEstilo';
   var PAGINA_LOGIN    = 'login.html';
   var PAGINA_ATUAL    = 'finalizar.html';
   var PAGINA_BOLETO   = 'boleto.html';
@@ -218,6 +217,9 @@
   function envioAtual() {
     return OPCOES_ENVIO.filter(function (o) { return o.id === estado.envio; })[0];
   }
+  function pagamentoAtual() {
+    return OPCOES_PAGAMENTO.filter(function (o) { return o.id === estado.pagamento; })[0];
+  }
 
   function renderEnvio() {
     var hoje = new Date();
@@ -295,12 +297,13 @@
     renderTotais();
   });
 
-  // ===== CONFIRMAR PEDIDO =====
+  // ===== CONFIRMAR PEDIDO (prévia) =====
   $('confirmar').addEventListener('click', function () {
     if (!endereco || editando) {
       aviso('Salve um endereço de entrega para continuar');
       return;
     }
+
     var o = envioAtual();
 
     // boleto: salva o pedido e abre a página do boleto
@@ -324,8 +327,50 @@
 
     // Pix e cartão
     var hoje = new Date();
+    var frete = precoFrete(o);
+    var desconto = estado.pagamento === 'pix' ? subtotal * DESCONTO_PIX : 0;
+    var total = subtotal - desconto + frete;
+
+    // número do pedido: continua a partir do maior que já existe
+    var pedidos = lerLS(CHAVE_PEDIDOS, []);
+    if (!Array.isArray(pedidos)) pedidos = [];
+    var numero = pedidos.reduce(function (maior, p) { return Math.max(maior, p.id || 0); }, 1000) + 1;
+
+    pedidos.push({
+      id: numero,
+      email: sessao.email,
+      data: hoje.toISOString(),
+      itens: carrinho.map(function (i) {
+        return {
+          id: i.id,
+          chave: i.chave || String(i.id),
+          nome: i.nome,
+          descricao: i.descricao || '',
+          preco: i.preco,
+          imagem: i.imagem || '',
+          tamanho: i.tamanho || '',
+          cor: i.cor || '',
+          corHex: i.corHex || '',
+          qtd: i.qtd
+        };
+      }),
+      endereco: endereco,
+      envio: { id: o.id, nome: o.nome, min: o.min, max: o.max },
+      pagamento: estado.pagamento,
+      pagamentoNome: pagamentoAtual().nome,
+      subtotal: subtotal,
+      desconto: desconto,
+      frete: frete,
+      total: total
+    });
+    gravarLS(CHAVE_PEDIDOS, pedidos);
+
+    // o pedido foi feito: esvazia a sacola
+    try { localStorage.removeItem(CHAVE_CARRINHO); } catch (e) {}
+    if (cont) cont.hidden = true;
+
     $('msg-sucesso').textContent =
-      'Seu pedido foi recebido. Previsão de entrega entre ' +
+      'Pedido #' + numero + ' recebido. Previsão de entrega entre ' +
       fmtData(somarDiasUteis(hoje, o.min)) + ' e ' + fmtData(somarDiasUteis(hoje, o.max)) +
       ' (envio ' + o.nome.toLowerCase() + ').';
     mostrar('passo-sucesso');

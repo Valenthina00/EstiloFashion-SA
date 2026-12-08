@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endereços | Estilo Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styleprodutos.css">
+    <link rel="stylesheet" href="styleenderecos.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body data-pagina="enderecos">
+
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="topo-acoes">
+        <div class="titulo">
+            <h1>Estilo Fashion</h1>
+            <h4>vista a sua essência</h4>
+        </div>
+
+        <nav class="icones">
+
+        </nav>
+    </div>
+
+    <nav class="icones">
+        <a href="login.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="inicio.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="sobrenos.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+</header>
+
+<main class="ed">
+    <section class="ed-intro">
+        <p class="ed-eyebrow">Minha conta</p>
+        <h2>Endereços</h2>
+        <p class="ed-sub">Escolha onde quer receber seus pedidos ou cadastre um novo endereço.</p>
+    </section>
+
+    <div class="ed-layout">
+        <section id="ed-lista" class="ed-lista" aria-label="Endereços salvos"></section>
+
+        <section class="ed-form-card" aria-label="Cadastro de endereço">
+            <h3 id="ed-titulo">Novo endereço</h3>
+
+            <form id="ed-form" novalidate>
+                <div class="ed-campo" id="c-rotulo">
+                    <label for="ed-rotulo">Nome do endereço</label>
+                    <input id="ed-rotulo" maxlength="20" placeholder="Casa, Trabalho, Presente...">
+                </div>
+
+                <div class="ed-campo" id="c-cep">
+                    <label for="ed-cep">CEP</label>
+                    <input id="ed-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+                    <span class="ed-dica" id="ed-cep-status" aria-live="polite"></span>
+                    <span class="ed-msg">Informe um CEP com 8 números.</span>
+                </div>
+
+                <div class="ed-campo" id="c-rua">
+                    <label for="ed-rua">Rua</label>
+                    <input id="ed-rua" autocomplete="address-line1" placeholder="Nome da rua">
+                    <span class="ed-msg">Informe a rua.</span>
+                </div>
+
+                <div class="ed-linha">
+                    <div class="ed-campo" id="c-num">
+                        <label for="ed-num">Número</label>
+                        <input id="ed-num" placeholder="123">
+                        <span class="ed-msg">Informe o número.</span>
+                    </div>
+                    <div class="ed-campo" id="c-comp">
+                        <label for="ed-comp">Complemento</label>
+                        <input id="ed-comp" placeholder="Apto, bloco (opcional)">
+                    </div>
+                </div>
+
+                <div class="ed-campo" id="c-bairro">
+                    <label for="ed-bairro">Bairro</label>
+                    <input id="ed-bairro" placeholder="Bairro">
+                    <span class="ed-msg">Informe o bairro.</span>
+                </div>
+
+                <div class="ed-linha ed-linha-cidade">
+                    <div class="ed-campo" id="c-cidade">
+                        <label for="ed-cidade">Cidade</label>
+                        <input id="ed-cidade" autocomplete="address-level2" placeholder="Cidade">
+                        <span class="ed-msg">Informe a cidade.</span>
+                    </div>
+                    <div class="ed-campo" id="c-uf">
+                        <label for="ed-uf">Estado</label>
+                        <input id="ed-uf" maxlength="2" autocomplete="address-level1" placeholder="UF">
+                        <span class="ed-msg">Use a sigla (ex.: SP).</span>
+                    </div>
+                </div>
+
+                <div class="ed-campo" id="c-dest">
+                    <label for="ed-dest">Quem vai receber</label>
+                    <input id="ed-dest" autocomplete="name" placeholder="Nome completo">
+                    <span class="ed-msg">Informe o nome de quem vai receber.</span>
+                </div>
+
+                <label class="ed-check">
+                    <input type="checkbox" id="ed-principal">
+                    Usar como endereço principal
+                </label>
+
+                <button type="submit" class="ed-salvar" id="ed-salvar">Salvar endereço</button>
+                <button type="button" class="ed-cancelar" id="ed-cancelar" hidden>Cancelar edição</button>
+                <p class="ed-aviso" id="ed-aviso" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="sobrenos.html">Sobre nós</a>
+        <a href="contato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafemenina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script src="scriptcarrinho.js"></script>
+<script src="carrinho-global.js"></script>
+<script src="scriptenderecos.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
