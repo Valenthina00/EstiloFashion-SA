@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frete grátis | Estilo Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylefretegratis.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <p class="aviso">Frete grátis acima de R$ 299 - 5% off no Pix</p>
+
+    <div class="titulo">
+        <h1>Estilo Fashion</h1>
+        <h4>vista a sua essência</h4>
+    </div>
+
+    <fieldset class="menu">
+        <nav>
+            <ul>
+                <li><a href="indexinicio.html">Início</a></li>
+                <li><a href="indexprodutos.html">Produtos</a></li>
+                <li><a href="indexsobrenos.html">Sobre Nós</a></li>
+                <li><a href="indexcontato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </fieldset>
+
+    <nav class="icones">
+        <a href="indexlogin.html" aria-label="Minha conta">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <a href="carrinho.html" aria-label="Sacola">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="contador" id="contador" hidden>0</span>
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ================= DESTAQUE ================= -->
+    <section class="frete-hero">
+        <div class="frete-hero-texto">
+            <span class="frete-eyebrow">Frete grátis</span>
+            <h1>Entrega grátis em compras acima de R$ 299</h1>
+            <p>Monte seu look com calma. Quando o pedido passa de R$ 299, o frete econômico sai por nossa conta.</p>
+        </div>
+
+        <span class="frete-selo">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        </span>
+    </section>
+
+    <!-- ================= PROGRESSO (lê o carrinho) ================= -->
+    <section class="frete-progresso" aria-live="polite">
+        <div class="frete-progresso-topo">
+            <strong id="frete-msg">Calculando...</strong>
+            <span id="frete-valores"></span>
+        </div>
+
+        <div class="frete-barra" role="progressbar" aria-label="Progresso até o frete grátis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="frete-barra">
+            <div class="frete-barra-fill" id="frete-fill"></div>
+        </div>
+
+        <a class="frete-botao" id="frete-acao" href="indexprodutos.html">Ver produtos</a>
+    </section>
+
+    <!-- ================= BENEFÍCIOS ================= -->
+    <section class="frete-beneficios">
+
+        <div class="frete-card">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            <h3>Todo o Brasil</h3>
+            <p>Entrega para todos os estados, com código de rastreio.</p>
+        </div>
+
+        <div class="frete-card">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3>6 a 10 dias úteis</h3>
+            <p>Prazo do envio econômico. Dá para escolher o expresso na compra.</p>
+        </div>
+
+        <div class="frete-card">
+            <svg viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
+            <h3>5% off no Pix</h3>
+            <p>O desconto vale junto com o frete grátis.</p>
+        </div>
+
+    </section>
+
+    <p class="frete-nota">Frete grátis válido para o envio econômico em pedidos acima de R$ 299. O valor considera o subtotal das peças.</p>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="footer" id="contato">
+    <div>
+        <h2>Estilo Fashion</h2>
+        <p>Moda feminina contemporânea para vestir a sua essência, todos os dias.</p>
+    </div>
+
+    <div>
+        <h3>Navegue</h3>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="sobrenos.html">Sobre nós</a>
+        <a href="contato.html">Contato</a>
+    </div>
+
+    <div>
+        <h3>Atendimento</h3>
+        <p>Segunda a sexta, 9h às 18h</p>
+        <p>lojafemenina@estilofashion.com.br</p>
+    </div>
+
+    <small>© 2026 Estilo Fashion. Feito com cuidado para você.</small>
+</footer>
+
+<script src="carrinho-global.js"></script>
+<script src="fretegratis.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
