@@ -4,9 +4,9 @@
   var CHAVE_SESSAO    = 'sessaoEstilo';
   var CHAVE_CONTAS    = 'contasEstilo';
   var CHAVE_ENDERECOS = 'enderecosEstilo';
-  var CHAVE_PEDIDOS   = 'pedidosEstilo';
   var PAGINA_LOGIN    = 'login.html';
   var PAGINA_ATUAL    = 'finalizar.html';
+  var PAGINA_BOLETO   = 'boleto.html';
   var FRETE_GRATIS_ACIMA = 299;
   var DESCONTO_PIX = 0.05;
 
@@ -297,7 +297,7 @@
     renderTotais();
   });
 
-  // ===== CONFIRMAR PEDIDO: salva o pedido e esvazia o carrinho =====
+  // ===== CONFIRMAR PEDIDO (prévia) =====
   $('confirmar').addEventListener('click', function () {
     if (!endereco || editando) {
       aviso('Salve um endereço de entrega para continuar');
@@ -305,6 +305,27 @@
     }
 
     var o = envioAtual();
+
+    // boleto: salva o pedido e abre a página do boleto
+    if (estado.pagamento === 'boleto') {
+      var frete = precoFrete(o);
+      gravarLS(CHAVE_PEDIDO_BOLETO, {
+        numero: '#' + String(Date.now()).slice(-6),
+        criadoEm: Date.now(),
+        cliente: { nome: sessao.nome || '', email: sessao.email },
+        endereco: endereco,
+        itens: carrinho,
+        subtotal: subtotal,
+        frete: frete,
+        total: subtotal + frete,
+        envio: { nome: o.nome, min: o.min, max: o.max },
+        pago: false
+      });
+      location.href = PAGINA_BOLETO;
+      return;
+    }
+
+    // Pix e cartão
     var hoje = new Date();
     var frete = precoFrete(o);
     var desconto = estado.pagamento === 'pix' ? subtotal * DESCONTO_PIX : 0;
