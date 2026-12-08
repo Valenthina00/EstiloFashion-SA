@@ -13,21 +13,10 @@
       { texto: 'Frete Grátis',  icone: 'presente', href: 'fretegratis.html' }
     ]},
     { titulo: 'Pedidos', icone: 'sacola', itens: [
-<<<<<<< HEAD
-      { texto: 'Meus Pedidos',        icone: 'pedidos', href: 'login.html' },
-      { texto: 'Meus Favoritos',      icone: 'coracao', href: 'login.html' },
-      { texto: 'Endereços',           icone: 'local',   href: 'login.html' },
-      { texto: 'Suporte',             icone: 'suporte', href: 'suporte.html' },
-=======
       { texto: 'Meus Pedidos',        icone: 'pedidos', href: 'pedidos.html' },
       { texto: 'Meus Favoritos',      icone: 'coracao', href: 'favoritos.html' },
       { texto: 'Endereços',           icone: 'local',   href: 'enderecos.html' },
-<<<<<<< HEAD
       { texto: 'Suporte',             icone: 'suporte', href: 'suporte.html' },
-=======
-      { texto: 'Suporte',             icone: 'suporte', href: 'contato.html' },
->>>>>>> c79ffe5123079cf199fee2f58ac84dbf6695a786
->>>>>>> 84741ccdf48939b68a8d5aba8f6e1aca09da465a
       { texto: 'Trocas e Devoluções', icone: 'trocas',  href: 'contato.html' }
     ]}
   ];

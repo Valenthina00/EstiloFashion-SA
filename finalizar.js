@@ -4,11 +4,18 @@
   var CHAVE_SESSAO    = 'sessaoEstilo';
   var CHAVE_CONTAS    = 'contasEstilo';
   var CHAVE_ENDERECOS = 'enderecosEstilo';
+  var CHAVE_PEDIDO_BOLETO = 'pedidoBoletoEstilo'; // a mesma chave que o pagamento-boleto.js lê
   var PAGINA_LOGIN    = 'login.html';
   var PAGINA_ATUAL    = 'finalizar.html';
   var PAGINA_BOLETO   = 'boleto.html';
   var FRETE_GRATIS_ACIMA = 299;
   var DESCONTO_PIX = 0.05;
+
+  // chave da lista de pedidos (a que a página "Meus Pedidos" lê).
+  // Se o seu site já define CHAVE_PEDIDOS em outro arquivo, ela é usada; senão, 'pedidosEstilo'.
+  function chavePedidos() {
+    return (typeof CHAVE_PEDIDOS !== 'undefined') ? CHAVE_PEDIDOS : 'pedidosEstilo';
+  }
 
   var OPCOES_ENVIO = [
     { id: 'economico', nome: 'Econômico', min: 6, max: 10, preco: 19.90, gratisAcima: true },
@@ -297,42 +304,57 @@
     renderTotais();
   });
 
-  // ===== CONFIRMAR PEDIDO (prévia) =====
+  // ===== BOLETO: salva o pedido e abre a página do boleto =====
+  function irParaBoleto() {
+    if (!endereco || editando) {
+      aviso('Salve um endereço de entrega para continuar');
+      return;
+    }
+    var o = envioAtual();
+    var frete = precoFrete(o);
+
+    gravarLS(CHAVE_PEDIDO_BOLETO, {
+      numero: '#' + String(Date.now()).slice(-6),
+      criadoEm: Date.now(),
+      cliente: { nome: sessao.nome || '', email: sessao.email },
+      endereco: endereco,
+      itens: carrinho,
+      subtotal: subtotal,
+      frete: frete,
+      total: subtotal + frete,
+      envio: { nome: o.nome, min: o.min, max: o.max },
+      pago: false
+    });
+    location.href = PAGINA_BOLETO;
+  }
+
+  // Roda ANTES de qualquer outro código do site: com Boleto marcado, o pedido NÃO é
+  // finalizado por outro script; só abre a página do boleto.
+  window.addEventListener('click', function (e) {
+    var alvo = e.target.closest && e.target.closest('#confirmar');
+    if (!alvo || estado.pagamento !== 'boleto') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    irParaBoleto();
+  }, true);
+
+  // ===== CONFIRMAR PEDIDO (Pix e cartão) =====
   $('confirmar').addEventListener('click', function () {
+    if (estado.pagamento === 'boleto') { irParaBoleto(); return; }
+
     if (!endereco || editando) {
       aviso('Salve um endereço de entrega para continuar');
       return;
     }
 
     var o = envioAtual();
-
-    // boleto: salva o pedido e abre a página do boleto
-    if (estado.pagamento === 'boleto') {
-      var frete = precoFrete(o);
-      gravarLS(CHAVE_PEDIDO_BOLETO, {
-        numero: '#' + String(Date.now()).slice(-6),
-        criadoEm: Date.now(),
-        cliente: { nome: sessao.nome || '', email: sessao.email },
-        endereco: endereco,
-        itens: carrinho,
-        subtotal: subtotal,
-        frete: frete,
-        total: subtotal + frete,
-        envio: { nome: o.nome, min: o.min, max: o.max },
-        pago: false
-      });
-      location.href = PAGINA_BOLETO;
-      return;
-    }
-
-    // Pix e cartão
     var hoje = new Date();
     var frete = precoFrete(o);
     var desconto = estado.pagamento === 'pix' ? subtotal * DESCONTO_PIX : 0;
     var total = subtotal - desconto + frete;
 
     // número do pedido: continua a partir do maior que já existe
-    var pedidos = lerLS(CHAVE_PEDIDOS, []);
+    var pedidos = lerLS(chavePedidos(), []);
     if (!Array.isArray(pedidos)) pedidos = [];
     var numero = pedidos.reduce(function (maior, p) { return Math.max(maior, p.id || 0); }, 1000) + 1;
 
@@ -363,7 +385,7 @@
       frete: frete,
       total: total
     });
-    gravarLS(CHAVE_PEDIDOS, pedidos);
+    gravarLS(chavePedidos(), pedidos);
 
     // o pedido foi feito: esvazia a sacola
     try { localStorage.removeItem(CHAVE_CARRINHO); } catch (e) {}
